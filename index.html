@@ -884,12 +884,17 @@
     }
 
     /* ================= SUPABASE ================= */
-    function getCloudConfig() {
-      try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || '{}');
-        return { url: (s.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, ''), anonKey: (s.anonKey || '').trim() };
-      } catch (_) { return { url: '', anonKey: '' }; }
-    }
+  function getCloudConfig() {
+  const DEFAULT_URL = 'https://jnjujfxlxvkvlgurfjep.supabase.co';
+  const DEFAULT_KEY = 'sb_publishable_xwV-kJ6iWENaCLQ0seqaDA_kl9AjPI6';
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || '{}');
+    return {
+      url: (s.url || DEFAULT_URL).trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, ''),
+      anonKey: (s.anonKey || DEFAULT_KEY).trim()
+    };
+  } catch (_) { return { url: DEFAULT_URL, anonKey: DEFAULT_KEY }; }
+}
     function isCloudConfigured() { const c = getCloudConfig(); return Boolean(c.url && c.anonKey); }
 
     async function hashPassword(password, salt) {
