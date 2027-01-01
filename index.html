@@ -6,7 +6,6 @@
   <title>DSG SERWIS — Karta Przyjęcia i Teczki Pojazdów</title>
   <style>
     :root {
-      /* Domyślny motyw: Ciemny Kokpit */
       --bg-main: #0b111c;
       --bg-surface: #121b2a;
       --bg-surface-2: #182336;
@@ -16,20 +15,16 @@
       --text-main: #eef3fb;
       --text-muted: #9eb0cc;
       --text-dim: #6f819e;
-
-      /* Akcent (zmienny przez wybór koloru interfejsu) */
       --accent: #2575fc;
       --accent-2: #38bdf8;
       --accent-glow: rgba(37, 117, 252, 0.24);
       --logo-grad: linear-gradient(135deg, #4da3ff 0%, #1d63dc 60%, #0e3a8a 100%);
-
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --warning: #f59e0b;
       --warning-bg: rgba(245, 158, 11, 0.14);
       --danger: #f87171;
       --danger-bg: rgba(248, 113, 113, 0.14);
-
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -54,171 +49,54 @@
       --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
     }
 
-    /* Palety kolorów interfejsu */
-    body[data-accent="blue"] {
-      --accent: #2575fc;
-      --accent-2: #38bdf8;
-      --accent-glow: rgba(37, 117, 252, 0.24);
-      --logo-grad: linear-gradient(135deg, #4da3ff 0%, #1d63dc 60%, #0e3a8a 100%);
-    }
-    body[data-accent="amber"] {
-      --accent: #f59e0b;
-      --accent-2: #fbbf24;
-      --accent-glow: rgba(245, 158, 11, 0.24);
-      --logo-grad: linear-gradient(135deg, #fbbf24 0%, #d97706 65%, #92400e 100%);
-    }
-    body[data-accent="emerald"] {
-      --accent: #10b981;
-      --accent-2: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.24);
-      --logo-grad: linear-gradient(135deg, #34d399 0%, #059669 65%, #065f46 100%);
-    }
-    body[data-accent="red"] {
-      --accent: #ef4444;
-      --accent-2: #f87171;
-      --accent-glow: rgba(239, 68, 68, 0.24);
-      --logo-grad: linear-gradient(135deg, #f87171 0%, #dc2626 65%, #7f1d1d 100%);
-    }
-    body[data-accent="violet"] {
-      --accent: #8b5cf6;
-      --accent-2: #a78bfa;
-      --accent-glow: rgba(139, 92, 246, 0.24);
-      --logo-grad: linear-gradient(135deg, #a78bfa 0%, #7c3aed 65%, #4c1d95 100%);
-    }
+    body[data-accent="blue"] { --accent:#2575fc; --accent-2:#38bdf8; --accent-glow:rgba(37,117,252,.24); --logo-grad:linear-gradient(135deg,#4da3ff,#1d63dc 60%,#0e3a8a); }
+    body[data-accent="amber"] { --accent:#f59e0b; --accent-2:#fbbf24; --accent-glow:rgba(245,158,11,.24); --logo-grad:linear-gradient(135deg,#fbbf24,#d97706 65%,#92400e); }
+    body[data-accent="emerald"] { --accent:#10b981; --accent-2:#34d399; --accent-glow:rgba(16,185,129,.24); --logo-grad:linear-gradient(135deg,#34d399,#059669 65%,#065f46); }
+    body[data-accent="red"] { --accent:#ef4444; --accent-2:#f87171; --accent-glow:rgba(239,68,68,.24); --logo-grad:linear-gradient(135deg,#f87171,#dc2626 65%,#7f1d1d); }
+    body[data-accent="violet"] { --accent:#8b5cf6; --accent-2:#a78bfa; --accent-glow:rgba(139,92,246,.24); --logo-grad:linear-gradient(135deg,#a78bfa,#7c3aed 65%,#4c1d95); }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; background: var(--bg-main); color: var(--text-main); line-height: 1.45; padding-bottom: 92px; transition: background .2s, color .2s; }
 
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.45;
-      padding-bottom: 92px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 470px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
+    .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { width: 100%; max-width: 470px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
     .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-
-    .auth-note {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
+    .auth-note { margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border); font-size: .78rem; color: var(--text-muted); }
     .app-shell[hidden] { display: none !important; }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .topbar-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+    .topbar-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo-box {
-      width: 48px; height: 48px; border-radius: 10px;
-      background: var(--logo-grad); color: #fff; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0; border: 1px solid var(--border);
-      font-size: 0.95rem; letter-spacing: 0.5px;
-    }
+    .brand-logo-box { width: 46px; height: 46px; border-radius: 10px; background: var(--logo-grad); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); font-size: .92rem; }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 3px; }
-    .brand-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-
-    .pill {
-      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
-      border-radius: 999px; background: var(--bg-surface-2);
-      color: var(--text-muted); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .pill.ok { background: var(--success-bg); color: var(--success); border-color: rgba(34, 197, 94, 0.35); }
-    .pill.warn { background: var(--warning-bg); color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
-    .pill.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
-    .pill.role { background: var(--accent-glow); color: var(--accent-2); border-color: var(--accent); }
-
-    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .brand-title { font-size: 1.06rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand-sub { font-size: .78rem; color: var(--text-muted); }
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-    button {
-      font-family: inherit; font-size: 0.86rem; font-weight: 600;
-      border: 1px solid var(--border-strong); background: var(--bg-surface-2);
-      color: var(--text-main); padding: 8px 13px; border-radius: var(--radius-sm);
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; min-height: 40px; transition: all 0.15s ease;
-    }
+    .pill { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 4px; }
+    .pill.ok { background: var(--success-bg); color: var(--success); border-color: rgba(34,197,94,.35); }
+    .pill.warn { background: var(--warning-bg); color: var(--warning); border-color: rgba(245,158,11,.35); }
+    .pill.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248,113,113,.35); }
+    .pill.role { background: var(--accent-glow); color: var(--accent-2); border-color: var(--accent); }
+
+    button { font-family: inherit; font-size: .86rem; font-weight: 600; border: 1px solid var(--border-strong); background: var(--bg-surface-2); color: var(--text-main); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; transition: all .15s; }
     button:hover { border-color: var(--accent); background: var(--accent-glow); }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover { filter: brightness(1.08); }
     button.success { background: var(--success); border-color: var(--success); color: #fff; }
-    button.danger-soft { background: var(--danger-bg); border-color: rgba(248, 113, 113, 0.35); color: var(--danger); }
+    button.danger-soft { background: var(--danger-bg); border-color: rgba(248,113,113,.35); color: var(--danger); }
     button.active-tab { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.79rem; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: .79rem; }
 
     .container { max-width: 1260px; margin: 16px auto 0; padding: 0 16px; }
-
     .step-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .step-nav button { white-space: nowrap; flex: 1 0 auto; font-size: 0.84rem; }
+    .step-nav button { white-space: nowrap; flex: 1 0 auto; font-size: .84rem; }
 
-    .sheet {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .sheet-title-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 16px;
-    }
-    .sheet-title-bar h1, .sheet-title-bar h2 {
-      margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: 0.3px;
-    }
-
-    .section-label {
-      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
-      color: var(--accent-2);
-      border-bottom: 1px solid var(--border); padding-bottom: 5px; margin: 18px 0 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .sheet { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .sheet-title-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 16px; }
+    .sheet-title-bar h1, .sheet-title-bar h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .section-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--accent-2); border-bottom: 1px solid var(--border); padding-bottom: 5px; margin: 18px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .section-label:first-child { margin-top: 0; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -228,52 +106,31 @@
     @media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .field label { font-size: .78rem; font-weight: 600; color: var(--text-muted); }
     .input-wrap { position: relative; display: flex; align-items: center; }
 
     input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
-      width: 100%; font-family: inherit; font-size: 0.93rem; color: var(--text-main);
+      width: 100%; font-family: inherit; font-size: .93rem; color: var(--text-main);
       background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm); padding: 9px 11px; min-height: 42px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     textarea { min-height: 98px; resize: vertical; padding-right: 44px; }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-    .mic-btn { position: absolute; right: 6px; top: 6px; min-height: 30px; width: 30px; padding: 0; border-radius: 6px; font-size: 0.88rem; }
+    .mic-btn { position: absolute; right: 6px; top: 6px; min-height: 30px; width: 30px; padding: 0; border-radius: 6px; font-size: .88rem; }
     .mic-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; }
 
-    /* Siatka kluczyków (smycz 1-10) */
     .smycz-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
     @media (max-width: 840px) { .smycz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-    .smycz-btn {
-      flex-direction: column; gap: 2px; padding: 8px 4px; min-height: 58px;
-      font-size: 0.78rem; border-radius: 10px; position: relative;
-    }
+    .smycz-btn { flex-direction: column; gap: 2px; padding: 8px 4px; min-height: 58px; font-size: .78rem; border-radius: 10px; }
     .smycz-btn .num { font-weight: 900; font-size: 1rem; }
-    .smycz-btn .st { font-size: 0.66rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .smycz-btn.free { background: var(--success-bg); border-color: rgba(34, 197, 94, 0.45); color: var(--success); }
-    .smycz-btn.busy { background: var(--danger-bg); border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
+    .smycz-btn .st { font-size: .66rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .smycz-btn.free { background: var(--success-bg); border-color: rgba(34,197,94,.45); color: var(--success); }
+    .smycz-btn.busy { background: var(--danger-bg); border-color: rgba(248,113,113,.45); color: var(--danger); }
     .smycz-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-    /* Polska tablica rejestracyjna */
-    .pl-plate {
-      display: inline-flex; align-items: stretch; border-radius: 5px; overflow: hidden;
-      border: 1.5px solid #111; background: #fff; color: #111; font-weight: 900;
-      font-family: "Consolas", "Segoe UI", monospace; letter-spacing: 0.8px; font-size: 0.88rem;
-      line-height: 1;
-    }
-    .pl-plate::before {
-      content: "PL"; display: flex; align-items: flex-end; justify-content: center;
-      background: #003399; color: #fff; font-size: 0.56rem; font-weight: 800;
-      padding: 3px 4px; letter-spacing: 0;
-    }
-    .pl-plate span { padding: 4px 8px; }
-
     .yn-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; background: var(--bg-surface-2); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .yn-title { font-size: 0.84rem; font-weight: 700; }
+    .yn-title { font-size: .84rem; font-weight: 700; }
     .yn-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .yn-btn.active-yes { background: var(--success); border-color: var(--success); color: #fff; }
     .yn-btn.active-no { background: var(--danger); border-color: var(--danger); color: #fff; }
@@ -286,61 +143,32 @@
     .photo-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .photo-thumb { position: relative; width: 74px; height: 74px; border-radius: 7px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; }
     .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-thumb button { position: absolute; top: 2px; right: 2px; min-height: 20px; width: 20px; padding: 0; font-size: 0.7rem; background: rgba(0, 0, 0, 0.75); color: #fff; border: none; }
+    .photo-thumb button { position: absolute; top: 2px; right: 2px; min-height: 20px; width: 20px; padding: 0; font-size: .7rem; background: rgba(0,0,0,.75); color: #fff; border: none; }
 
     .vcds-drop { border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .vcds-drop.dragover { border-color: var(--accent); background: var(--accent-glow); }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .87rem; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { font-size: 0.73rem; text-transform: uppercase; color: var(--text-muted); }
+    th { font-size: .73rem; text-transform: uppercase; color: var(--text-muted); }
 
-    .finance-summary {
-      margin-top: 14px; padding: 14px; border-radius: var(--radius-sm);
-      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-      font-size: 0.88rem;
-    }
+    .finance-summary { margin-top: 14px; padding: 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-strong); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: .88rem; }
     @media (max-width: 780px) { .finance-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .client-share-box {
-      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
-      background: var(--accent-glow); border: 1px solid var(--accent);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 0.85rem;
-    }
-
-    .cal-box {
-      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
-      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
-    }
-
+    .client-share-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--accent-glow); border: 1px solid var(--accent); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; }
+    .cal-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-strong); }
     .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
 
-    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-surface); border-top: 1px solid var(--border-strong); box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.25); }
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-surface); border-top: 1px solid var(--border-strong); box-shadow: 0 -6px 22px rgba(0,0,0,.25); }
     .sticky-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
-    .teczka-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); margin-bottom: 10px; transition: border-color 0.15s ease; }
-    .teczka-item:hover { border-color: var(--accent); }
-
-    /* Wybór koloru interfejsu */
+    .teczka-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); margin-bottom: 10px; }
     .accent-picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-    .accent-swatch {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
-      border-radius: 999px; border: 1.5px solid var(--border-strong);
-      background: var(--bg-surface-2); color: var(--text-main); cursor: pointer;
-      font-size: 0.82rem; font-weight: 700; min-height: 38px;
-    }
+    .accent-swatch { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--bg-surface-2); color: var(--text-main); cursor: pointer; font-size: .82rem; font-weight: 700; min-height: 38px; }
     .accent-swatch .dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
     .accent-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-    .toast {
-      position: fixed; top: 76px; right: 16px; z-index: 60;
-      background: var(--bg-surface); border: 1.5px solid var(--accent); color: var(--text-main);
-      padding: 11px 15px; border-radius: var(--radius-sm); box-shadow: var(--shadow);
-      font-size: 0.86rem; font-weight: 700; opacity: 0; transform: translateY(-6px);
-      pointer-events: none; transition: all 0.2s ease;
-    }
+    .toast { position: fixed; top: 76px; right: 16px; z-index: 60; background: var(--bg-surface); border: 1.5px solid var(--accent); color: var(--text-main); padding: 11px 15px; border-radius: var(--radius-sm); box-shadow: var(--shadow); font-size: .86rem; font-weight: 700; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: all .2s; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
@@ -353,6 +181,7 @@
 </head>
 <body data-accent="blue">
 
+  <!-- EKRAN LOGOWANIA -->
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="auth-brand">
@@ -393,10 +222,11 @@
       </form>
 
       <div id="loginError" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:10px; display:none;"></div>
-      <div class="auth-note" id="authModeInfo">Sprawdzanie konfiguracji...</div>
+      <div class="auth-note" id="authModeInfo">Ładowanie...</div>
     </div>
   </section>
 
+  <!-- GŁÓWNA APLIKACJA -->
   <div id="appShell" class="app-shell" hidden>
     <header class="topbar">
       <div class="topbar-inner">
@@ -415,7 +245,7 @@
         <div class="top-actions no-print" id="staffTopActions">
           <button id="navFormBtn" class="active-tab" onclick="switchMainView('form')">📄 Karta</button>
           <button id="navArchiveBtn" onclick="switchMainView('archive')">🗂️ Teczki (<span id="archiveCount">0</span>)</button>
-          <button id="navSyncBtn" onclick="syncAll()" title="Synchronizuj chmurę i Kalendarz Google">🔄 Sync</button>
+          <button id="navSyncBtn" onclick="syncWithCloud(true)" title="Synchronizuj z chmurą">🔄 Sync</button>
           <button id="navSettingsBtn" onclick="switchMainView('settings')">⚙️ Ustawienia</button>
           <button onclick="toggleTheme()" id="themeBtn">☀️ Dzień</button>
           <button class="danger-soft" onclick="logoutUser()">🔒 Wyloguj</button>
@@ -430,9 +260,9 @@
     </header>
 
     <div id="toast" class="toast"></div>
-
     <main id="clientPortalView" class="container" style="display:none;"></main>
 
+    <!-- WIDOK KARTY PRZYJĘCIA -->
     <main id="mainFormView" class="container">
       <div class="step-nav no-print">
         <button type="button" class="active-tab" data-step="1" onclick="goToStep(1)">1. Zlecenie, Klient, Pojazd</button>
@@ -441,6 +271,7 @@
         <button type="button" data-step="all" onclick="goToStep('all')">🖨️ Cały arkusz</button>
       </div>
 
+      <!-- KROK 1 -->
       <section id="stepPanel1" class="sheet">
         <div class="sheet-title-bar">
           <h1>Karta przyjęcia samochodu</h1>
@@ -451,12 +282,14 @@
           </div>
         </div>
 
+        <div id="vehicleHistoryBanner" class="client-share-box no-print" style="display:none; margin-top:0; margin-bottom:14px;">
+          <div id="vehicleHistoryText"></div>
+          <button type="button" class="btn-sm primary" id="openHistoryBtn">Otwórz ostatnią wizytę</button>
+        </div>
+
         <div class="section-label">Zlecenie, numer kluczyka, data i status</div>
         <div class="grid-4">
-          <div class="field">
-            <label for="orderNumber">Nr zlecenia</label>
-            <input type="text" id="orderNumber" placeholder="np. 001/2027" oninput="updateStickyBar()" />
-          </div>
+          <div class="field"><label for="orderNumber">Nr zlecenia</label><input type="text" id="orderNumber" placeholder="np. 001/2027" oninput="updateStickyBar()" /></div>
           <div class="field">
             <label for="keyTagInput">Numer kluczyka (smycz 1–10)</label>
             <div style="display:flex; gap:6px;">
@@ -464,10 +297,7 @@
               <button type="button" class="btn-sm" onclick="clearKeyTag()">Zwolnij</button>
             </div>
           </div>
-          <div class="field">
-            <label for="intakeDate">Data przyjęcia</label>
-            <input type="date" id="intakeDate" />
-          </div>
+          <div class="field"><label for="intakeDate">Data przyjęcia</label><input type="date" id="intakeDate" /></div>
           <div class="field">
             <label for="orderStatus">Status</label>
             <select id="orderStatus" onchange="updateStickyBar()">
@@ -483,31 +313,15 @@
         <div id="smyczGrid" class="smycz-grid no-print"></div>
 
         <div class="cal-box no-print">
-          <div class="section-label" style="margin-top:0;">
-            <span>📅 Termin wizyty i Kalendarz Google</span>
-            <span class="pill" id="calEventStatusPill">Niepołączono z wydarzeniem</span>
-          </div>
+          <div class="section-label" style="margin-top:0;"><span>📅 Termin wizyty i Kalendarz Google</span></div>
           <div class="grid-4">
-            <div class="field">
-              <label for="visitDate">Data wizyty / odbioru</label>
-              <input type="date" id="visitDate" />
-            </div>
-            <div class="field">
-              <label for="visitTime">Godzina</label>
-              <input type="time" id="visitTime" value="09:00" />
-            </div>
-            <div class="field">
-              <label for="visitDuration">Czas trwania (min)</label>
-              <input type="number" id="visitDuration" min="15" step="15" value="60" />
-            </div>
-            <div class="field">
-              <label for="visitNote">Notatka do kalendarza (cel wizyty)</label>
-              <input type="text" id="visitNote" placeholder="np. Wizyta w celu diagnostyki" />
-            </div>
+            <div class="field"><label for="visitDate">Data wizyty / odbioru</label><input type="date" id="visitDate" /></div>
+            <div class="field"><label for="visitTime">Godzina</label><input type="time" id="visitTime" value="09:00" /></div>
+            <div class="field"><label for="visitDuration">Czas trwania (min)</label><input type="number" id="visitDuration" min="15" step="15" value="60" /></div>
+            <div class="field"><label for="visitNote">Notatka do kalendarza</label><input type="text" id="visitNote" placeholder="np. Diagnostyka DSG" /></div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <div style="margin-top:10px;">
             <button type="button" class="btn-sm primary" onclick="openGoogleCalendarQuickLink()">📅 Dodaj / otwórz w Kalendarzu Google</button>
-            <button type="button" class="btn-sm" onclick="pushCurrentToGoogleCalendar()">⬆️ Wyślij / aktualizuj przez API</button>
           </div>
         </div>
 
@@ -515,24 +329,15 @@
         <div class="grid-3">
           <div class="field">
             <label for="ownerName">Imię i nazwisko / Firma</label>
-            <div class="input-wrap">
-              <input type="text" id="ownerName" placeholder="Imię i nazwisko lub nazwa firmy" />
-              <button type="button" class="mic-btn" onclick="startDictation('ownerName', this)">🎤</button>
-            </div>
+            <div class="input-wrap"><input type="text" id="ownerName" placeholder="Imię i nazwisko" /><button type="button" class="mic-btn" onclick="startDictation('ownerName', this)">🎤</button></div>
           </div>
           <div class="field">
             <label for="ownerAddress">Adres</label>
-            <div class="input-wrap">
-              <input type="text" id="ownerAddress" placeholder="Adres zamieszkania / siedziba" />
-              <button type="button" class="mic-btn" onclick="startDictation('ownerAddress', this)">🎤</button>
-            </div>
+            <div class="input-wrap"><input type="text" id="ownerAddress" placeholder="Adres" /><button type="button" class="mic-btn" onclick="startDictation('ownerAddress', this)">🎤</button></div>
           </div>
           <div class="field">
             <label for="ownerPhone">Numer telefonu</label>
-            <div class="input-wrap">
-              <input type="tel" id="ownerPhone" placeholder="np. +48 600 000 000" />
-              <button type="button" class="mic-btn" onclick="startDictation('ownerPhone', this)">🎤</button>
-            </div>
+            <div class="input-wrap"><input type="tel" id="ownerPhone" placeholder="np. +48 600 000 000" /><button type="button" class="mic-btn" onclick="startDictation('ownerPhone', this)">🎤</button></div>
           </div>
         </div>
 
@@ -546,4 +351,981 @@
         <div class="grid-4">
           <div class="field"><label for="engineDisplacement">Pojemność silnika</label><input type="text" id="engineDisplacement" placeholder="np. 2.0 TDI" /></div>
           <div class="field"><label for="enginePower">Moc</label><input type="text" id="enginePower" placeholder="np. 150 KM / 110 kW" /></div>
-          <div class="field"><label for="gearboxModel">Model skrzyni</label><input type="text" id="gearboxModel
+          <div class="field"><label for="gearboxModel">Model skrzyni</label><input type="text" id="gearboxModel" placeholder="np. DQ250 / DQ381 / DL501" /></div>
+          <div class="field"><label for="carVin">Numer VIN</label><input type="text" id="carVin" placeholder="17 znaków" oninput="this.value=this.value.toUpperCase(); checkVehicleHistory()" /></div>
+        </div>
+
+        <div class="section-label">Oświadczenia przy przyjęciu</div>
+        <div class="grid-4">
+          <div class="yn-box"><div class="yn-title">Dowód rejestracyjny</div><div class="yn-btns"><button type="button" class="btn-sm yn-btn" data-yn="vehicleDocs" data-val="TAK" onclick="setYesNo('vehicleDocs', true)">TAK</button><button type="button" class="btn-sm yn-btn" data-yn="vehicleDocs" data-val="NIE" onclick="setYesNo('vehicleDocs', false)">NIE</button></div></div>
+          <div class="yn-box"><div class="yn-title">Ważne ubezpieczenie OC</div><div class="yn-btns"><button type="button" class="btn-sm yn-btn" data-yn="insurance" data-val="TAK" onclick="setYesNo('insurance', true)">TAK</button><button type="button" class="btn-sm yn-btn" data-yn="insurance" data-val="NIE" onclick="setYesNo('insurance', false)">NIE</button></div></div>
+          <div class="yn-box"><div class="yn-title">Zgoda na jazdę próbną</div><div class="yn-btns"><button type="button" class="btn-sm yn-btn" data-yn="testDrive" data-val="TAK" onclick="setYesNo('testDrive', true)">TAK</button><button type="button" class="btn-sm yn-btn" data-yn="testDrive" data-val="NIE" onclick="setYesNo('testDrive', false)">NIE</button></div></div>
+          <div class="yn-box"><div class="yn-title">Zwrot starych części</div><div class="yn-btns"><button type="button" class="btn-sm yn-btn" data-yn="returnParts" data-val="TAK" onclick="setYesNo('returnParts', true)">TAK</button><button type="button" class="btn-sm yn-btn" data-yn="returnParts" data-val="NIE" onclick="setYesNo('returnParts', false)">NIE</button></div></div>
+        </div>
+
+        <div class="step-footer no-print">
+          <span></span>
+          <button type="button" class="primary" onclick="goToStep(2)">Dalej: Uszkodzenia i zdjęcia →</button>
+        </div>
+      </section>
+
+      <!-- KROK 2 -->
+      <section id="stepPanel2" class="sheet" style="display:none;">
+        <div class="sheet-title-bar">
+          <h2>Uszkodzenia nadwozia i dokumentacja zdjęciowa</h2>
+          <button type="button" class="btn-sm danger-soft no-print" onclick="clearAllDamages()">Wyczyść punkty</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;" class="no-print">
+          <button type="button" class="btn-sm active-tab" data-dmg-code="Z" onclick="selectDamageCode('Z','Zarysowanie [Z]',this)">[Z] Zarysowanie</button>
+          <button type="button" class="btn-sm" data-dmg-code="W" onclick="selectDamageCode('W','Wgniecenie [W]',this)">[W] Wgniecenie</button>
+          <button type="button" class="btn-sm" data-dmg-code="P" onclick="selectDamageCode('P','Pęknięcie [P]',this)">[P] Pęknięcie</button>
+          <button type="button" class="btn-sm" data-dmg-code="U" onclick="selectDamageCode('U','Ubytek / Odprysk [U]',this)">[U] Ubytek / Odprysk</button>
+        </div>
+
+        <div class="damage-grid">
+          <div class="diagram-box">
+            <svg id="carDiagram" class="car-svg" viewBox="0 0 640 280" onclick="handleCarClick(event)">
+              <rect x="30" y="36" width="580" height="208" rx="48" fill="none" stroke="var(--border-strong)" stroke-width="3" />
+              <rect x="165" y="64" width="300" height="152" rx="26" fill="none" stroke="var(--border-strong)" stroke-width="2" />
+              <line x1="165" y1="64" x2="115" y2="36" stroke="var(--border)" stroke-width="2" />
+              <line x1="165" y1="216" x2="115" y2="244" stroke="var(--border)" stroke-width="2" />
+              <line x1="465" y1="64" x2="520" y2="36" stroke="var(--border)" stroke-width="2" />
+              <line x1="465" y1="216" x2="520" y2="244" stroke="var(--border)" stroke-width="2" />
+              <text x="90" y="145" fill="var(--text-dim)" font-size="14" font-weight="700" text-anchor="middle">PRZÓD</text>
+              <text x="315" y="145" fill="var(--text-dim)" font-size="14" font-weight="700" text-anchor="middle">DACH</text>
+              <text x="550" y="145" fill="var(--text-dim)" font-size="14" font-weight="700" text-anchor="middle">TYŁ</text>
+              <text x="315" y="54" fill="var(--text-dim)" font-size="11" text-anchor="middle">LEWA STRONA</text>
+              <text x="315" y="232" fill="var(--text-dim)" font-size="11" text-anchor="middle">PRAWA STRONA</text>
+              <g id="damageMarkersLayer"></g>
+            </svg>
+            <div style="font-size:.76rem; color:var(--text-dim); margin-top:6px;">Kliknij na schemacie pojazdu, aby dodać punkt uszkodzenia.</div>
+          </div>
+
+          <div>
+            <div class="section-label" style="margin-top:0;">Lista uszkodzeń (<span id="damageCount">0</span>)</div>
+            <div id="damagePointsList"></div>
+          </div>
+        </div>
+
+        <div class="section-label">Zdjęcia ogólne pojazdu (<span id="generalPhotosCount">0</span>)</div>
+        <div class="no-print"><button type="button" class="btn-sm" onclick="triggerPhotoPicker('general', null)">📷 Dodaj zdjęcia ogólne</button></div>
+        <div id="generalPhotosStrip" class="photo-strip"></div>
+        <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(event)" />
+
+        <div class="step-footer no-print">
+          <button type="button" onclick="goToStep(1)">← Wstecz</button>
+          <button type="button" class="primary" onclick="goToStep(3)">Dalej: VCDS i rozliczenie →</button>
+        </div>
+      </section>
+
+      <!-- KROK 3 -->
+      <section id="stepPanel3" class="sheet" style="display:none;">
+        <div class="sheet-title-bar"><h2>Diagnostyka VCDS, zakres prac i rozliczenie</h2></div>
+
+        <div id="vcdsDropzone" class="vcds-drop no-print" ondragover="event.preventDefault(); this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleVcdsDrop(event)">
+          <div><strong>Import logu VCDS (.txt)</strong><br /><span style="font-size:.8rem; color:var(--text-muted);">Przeciągnij plik skanu tutaj, aby automatycznie uzupełnić VIN, przebieg, skrzynię i błędy.</span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm" onclick="document.getElementById('vcdsFileInput').click()">Wybierz plik .txt</button>
+            <button type="button" class="btn-sm" onclick="loadSampleVcdsLog()">Testowy skan</button>
+          </div>
+          <input type="file" id="vcdsFileInput" accept=".txt,.log" style="display:none;" onchange="handleVcdsFileInput(event)" />
+        </div>
+
+        <div class="section-label">Opis usterki / zakres prac</div>
+        <div class="input-wrap">
+          <textarea id="workDescription" placeholder="Opisz objawy, kody błędów, plan naprawy..."></textarea>
+          <button type="button" class="mic-btn" onclick="startDictation('workDescription', this)">🎤</button>
+        </div>
+
+        <div class="section-label">
+          <span>Części i czynności</span>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button type="button" class="btn-sm" onclick="addLineItem('Część')">+ Część</button>
+            <button type="button" class="btn-sm" onclick="addLineItem('Robocizna')">+ Robocizna</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead id="itemsTableHead"></thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="ownerFinanceSummary" class="finance-summary"></div>
+
+        <div id="clientAccessCard" class="client-share-box no-print">
+          <div><strong>Kod podglądu dla klienta:</strong> <code id="clientTokenDisplay" style="font-size:1rem; font-weight:900;">-</code></div>
+          <button type="button" class="btn-sm" onclick="regenerateClientToken()">Wygeneruj nowy kod</button>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" onclick="goToStep(2)">← Wstecz</button>
+          <button type="button" class="success" onclick="saveCurrentTeczka()">💾 Zapisz teczkę</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- WIDOK TECZEK (ARCHIWUM) -->
+    <main id="mainArchiveView" class="container" style="display:none;">
+      <section class="sheet">
+        <div class="sheet-title-bar">
+          <h2>🗂️ Teczki pojazdów (Archiwum)</h2>
+          <button type="button" class="btn-sm primary" onclick="startNewOrder(true)">➕ Nowe zlecenie</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <input type="text" id="archiveSearch" placeholder="Szukaj po nr zlecenia, rejestracji, VIN, nazwisku..." oninput="renderArchiveList()" />
+          <select id="archiveStatusFilter" onchange="renderArchiveList()">
+            <option value="">Wszystkie statusy</option>
+            <option value="Przyjęte">Przyjęte</option>
+            <option value="Diagnostyka">Diagnostyka</option>
+            <option value="Czeka na części">Czeka na części</option>
+            <option value="W trakcie naprawy">W trakcie naprawy</option>
+            <option value="Gotowe do odbioru">Gotowe do odbioru</option>
+            <option value="Wydane">Wydane</option>
+          </select>
+        </div>
+        <div id="archiveList"></div>
+      </section>
+    </main>
+
+    <!-- WIDOK USTAWIEŃ -->
+    <main id="mainSettingsView" class="container" style="display:none;">
+      <section class="sheet">
+        <div class="sheet-title-bar"><h2>⚙️ Ustawienia systemu i chmury</h2></div>
+
+        <div class="section-label">Połączenie ze wspólną bazą (Supabase)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sbUrlInput">Project URL (bez /rest/v1/)</label>
+            <input type="text" id="sbUrlInput" placeholder="https://xxxxxx.supabase.co" />
+          </div>
+          <div class="field">
+            <label for="sbKeyInput">Klucz API (publishable lub anon)</label>
+            <input type="password" id="sbKeyInput" placeholder="sb_publishable_... lub eyJ..." />
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="primary" onclick="saveCloudConfig()">💾 Zapisz konfigurację chmury</button>
+          <button type="button" onclick="syncWithCloud(true)">🔄 Testuj / Synchronizuj</button>
+        </div>
+
+        <div class="section-label">Dane i wygląd warsztatu</div>
+        <div class="grid-2">
+          <div class="field"><label for="companyNameInput">Nazwa firmy</label><input type="text" id="companyNameInput" oninput="saveCompanyConfig()" /></div>
+          <div class="field"><label for="companySubInput">Podtytuł</label><input type="text" id="companySubInput" oninput="saveCompanyConfig()" /></div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" onclick="document.getElementById('logoFileInput').click()">🖼️ Wgraj logo</button>
+          <button type="button" class="btn-sm danger-soft" onclick="resetLogo()">Usuń logo</button>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+        </div>
+
+        <div class="section-label">Kolor akcentu interfejsu</div>
+        <div class="accent-picker">
+          <button type="button" class="accent-swatch" data-accent-opt="blue" onclick="setAccent('blue')"><span class="dot" style="background:#2575fc;"></span>Niebieski</button>
+          <button type="button" class="accent-swatch" data-accent-opt="amber" onclick="setAccent('amber')"><span class="dot" style="background:#f59e0b;"></span>Bursztyn</button>
+          <button type="button" class="accent-swatch" data-accent-opt="emerald" onclick="setAccent('emerald')"><span class="dot" style="background:#10b981;"></span>Szmaragd</button>
+          <button type="button" class="accent-swatch" data-accent-opt="red" onclick="setAccent('red')"><span class="dot" style="background:#ef4444;"></span>Czerwień</button>
+          <button type="button" class="accent-swatch" data-accent-opt="violet" onclick="setAccent('violet')"><span class="dot" style="background:#8b5cf6;"></span>Fiolet</button>
+        </div>
+
+        <div class="section-label">Kopia zapasowa (JSON)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="backupBtn" onclick="exportBackupJSON()">⬇️ Pobierz kopię JSON</button>
+          <button type="button" id="importBtn" onclick="document.getElementById('importFileInput').click()">⬆️ Przywróć z JSON</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportBackup(event)" />
+        </div>
+      </section>
+    </main>
+
+    <!-- DOLNY PASEK STATUSU -->
+    <footer id="staffStickyBar" class="sticky-bar no-print">
+      <div class="sticky-inner">
+        <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:.86rem;">
+          <div>Zlecenie: <strong id="stickyOrder">-</strong></div>
+          <div>Kluczyk: <strong id="stickyKey">brak</strong></div>
+          <div>Status: <strong id="stickyStatus">Przyjęte</strong></div>
+          <div id="stickyMoneyWrap">Razem: <strong id="stickyClientTotal" style="color:var(--accent);">0.00 zł</strong></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="stickyBackupBtn" class="btn-sm" onclick="exportBackupJSON()">⬇️ Kopia</button>
+          <button type="button" class="btn-sm success" onclick="saveCurrentTeczka()">💾 Zapisz teczkę</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SCHEMA_VERSION = 4;
+    const DEFAULT_COMPANY = { name: 'DSG SERWIS', subtitle: 'Serwis skrzyń biegów grupy VAG', logoDataUrl: '' };
+    const STORAGE_KEYS = {
+      RECORDS: 'dsg_serwis_records_v4',
+      FINANCE: 'dsg_serwis_finance_v4',
+      COMPANY: 'dsg_serwis_company_v1',
+      CLOUD: 'dsg_serwis_cloud_v1',
+      CLOUD_SESSION: 'dsg_serwis_sb_session_v1',
+      LOCAL_AUTH: 'dsg_serwis_local_auth_v4',
+      LOCAL_SESSION: 'dsg_serwis_local_session_v4',
+      THEME: 'dsg_serwis_theme_v1',
+      ACCENT: 'dsg_serwis_accent_v1'
+    };
+
+    let records = [];
+    let currentRecord = null;
+    let currentRole = 'owner';
+    let selectedDmgCode = 'Z';
+    let selectedDmgLabel = 'Zarysowanie [Z]';
+    let photoTarget = { mode: 'general', damageId: null };
+    let companyConfig = { ...DEFAULT_COMPANY };
+    let cloudSession = null;
+
+    function generateToken(len = 14) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, n => chars[n % chars.length]).join('');
+    }
+
+    function createEmptyRecord(orderNumber = '001/2027') {
+      return {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: new Date().toISOString(),
+        clientToken: generateToken(14),
+        orderNumber,
+        keyTag: null,
+        intakeDate: new Date().toISOString().slice(0, 10),
+        status: 'Przyjęte',
+        owner: { name: '', address: '', phone: '' },
+        vehicle: { make: '', model: '', plate: '', mileage: '', engineDisplacement: '', enginePower: '', gearboxModel: '', vin: '' },
+        declarations: { vehicleDocs: null, insurance: null, testDrive: null, returnParts: null },
+        damages: [],
+        generalPhotos: [],
+        workDescription: '',
+        lineItems: [{ id: 'li_1', name: '', type: 'Część', qty: 1, partCostDiscounted: 0, partPriceClient: 0, mechanicLaborCost: 0, clientLaborPrice: 0 }]
+      };
+    }
+
+    function migrateRecord(raw) {
+      const base = createEmptyRecord(raw?.orderNumber || '001/2027');
+      if (!raw || typeof raw !== 'object') return base;
+      const r = {
+        ...base, ...raw,
+        clientToken: raw.clientToken || base.clientToken,
+        owner: { ...base.owner, ...(raw.owner || {}) },
+        vehicle: { ...base.vehicle, ...(raw.vehicle || {}) },
+        declarations: { ...base.declarations, ...(raw.declarations || {}) },
+        damages: Array.isArray(raw.damages) ? raw.damages : [],
+        generalPhotos: Array.isArray(raw.generalPhotos) ? raw.generalPhotos : [],
+        lineItems: Array.isArray(raw.lineItems) && raw.lineItems.length ? raw.lineItems : base.lineItems
+      };
+      r.lineItems = r.lineItems.map((it, i) => ({
+        id: it.id || ('li_' + i),
+        name: it.name || '',
+        type: it.type || 'Część',
+        qty: Number(it.qty ?? 1),
+        partCostDiscounted: Number(it.partCostDiscounted ?? 0),
+        partPriceClient: Number(it.partPriceClient ?? 0),
+        mechanicLaborCost: Number(it.mechanicLaborCost ?? 0),
+        clientLaborPrice: Number(it.clientLaborPrice ?? 0)
+      }));
+      return r;
+    }
+
+    function stripInternalCostsForMechanic(rec) {
+      const clone = JSON.parse(JSON.stringify(rec));
+      clone.lineItems = (clone.lineItems || []).map(it => ({ ...it, partCostDiscounted: 0, partPriceClient: 0, mechanicLaborCost: 0, clientLaborPrice: 0 }));
+      return clone;
+    }
+
+    function buildClientSafePayload(rec) {
+      return {
+        orderNumber: rec.orderNumber, intakeDate: rec.intakeDate, status: rec.status,
+        vehicle: { make: rec.vehicle.make, model: rec.vehicle.model, plate: rec.vehicle.plate, mileage: rec.vehicle.mileage, gearboxModel: rec.vehicle.gearboxModel },
+        workDescription: rec.workDescription,
+        items: (rec.lineItems || []).filter(it => it.name.trim()).map(it => ({
+          name: it.name, type: it.type, qty: it.qty,
+          clientUnitPrice: it.type === 'Część' ? it.partPriceClient : it.clientLaborPrice,
+          clientTotal: it.qty * (it.type === 'Część' ? it.partPriceClient : it.clientLaborPrice)
+        }))
+      };
+    }
+
+    function getCloudConfig() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || '{}');
+        return { url: (s.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, ''), anonKey: (s.anonKey || '').trim() };
+      } catch (_) { return { url: '', anonKey: '' }; }
+    }
+    function isCloudConfigured() { const c = getCloudConfig(); return Boolean(c.url && c.anonKey); }
+
+    async function hashPassword(password, salt) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}:${password}`));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function ensureLocalAccounts() {
+      const ex = localStorage.getItem(STORAGE_KEYS.LOCAL_AUTH);
+      if (ex) { try { return JSON.parse(ex); } catch (_) {} }
+      const salt = 'dsg_roles_salt_2026';
+      const accounts = {
+        wlasciciel: { role: 'owner', salt, passHash: await hashPassword('owner2026', salt) },
+        mechanik: { role: 'mechanic', salt, passHash: await hashPassword('mech2026', salt) }
+      };
+      localStorage.setItem(STORAGE_KEYS.LOCAL_AUTH, JSON.stringify(accounts));
+      return accounts;
+    }
+
+    async function sbSignIn(email, password) {
+      const c = getCloudConfig();
+      const res = await fetch(`${c.url}/auth/v1/token?grant_type=password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': c.anonKey },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error_description || data.msg || 'Błąd logowania do Supabase');
+      cloudSession = { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at, user: data.user };
+      localStorage.setItem(STORAGE_KEYS.CLOUD_SESSION, JSON.stringify(cloudSession));
+      return cloudSession;
+    }
+
+    async function sbRefreshIfNeeded() {
+      if (!cloudSession || !isCloudConfigured()) return false;
+      const now = Math.floor(Date.now() / 1000);
+      if (cloudSession.expires_at && cloudSession.expires_at - now > 60) return true;
+      if (!cloudSession.refresh_token) return false;
+      const c = getCloudConfig();
+      const res = await fetch(`${c.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': c.anonKey },
+        body: JSON.stringify({ refresh_token: cloudSession.refresh_token })
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      cloudSession = { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at, user: data.user };
+      localStorage.setItem(STORAGE_KEYS.CLOUD_SESSION, JSON.stringify(cloudSession));
+      return true;
+    }
+
+    async function sbFetchAllForRole(role) {
+      await sbRefreshIfNeeded();
+      const c = getCloudConfig();
+      const res = await fetch(`${c.url}/rest/v1/teczki_pojazdow?select=id,schema_version,updated_at,client_token,payload&order=updated_at.desc`, {
+        headers: { 'apikey': c.anonKey, 'Authorization': `Bearer ${cloudSession.access_token}` }
+      });
+      if (!res.ok) throw new Error('Błąd pobierania teczek z Supabase.');
+      const rows = await res.json();
+      let finMap = new Map();
+      if (role === 'owner') {
+        const fRes = await fetch(`${c.url}/rest/v1/teczki_finanse_owner?select=teczka_id,finance_payload`, {
+          headers: { 'apikey': c.anonKey, 'Authorization': `Bearer ${cloudSession.access_token}` }
+        });
+        if (fRes.ok) (await fRes.json()).forEach(fr => finMap.set(fr.teczka_id, fr.finance_payload || {}));
+      }
+      return rows.map(row => {
+        const base = migrateRecord({ ...(row.payload || {}), id: row.id, updatedAt: row.updated_at, clientToken: row.client_token });
+        if (role === 'owner' && finMap.has(row.id) && Array.isArray(finMap.get(row.id).lineItems)) base.lineItems = finMap.get(row.id).lineItems;
+        return role === 'owner' ? base : stripInternalCostsForMechanic(base);
+      });
+    }
+
+    async function sbUpsertWithRole(rec, role) {
+      await sbRefreshIfNeeded();
+      const c = getCloudConfig();
+      const res = await fetch(`${c.url}/rest/v1/teczki_pojazdow?on_conflict=id`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': c.anonKey, 'Authorization': `Bearer ${cloudSession.access_token}`, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([{ id: rec.id, schema_version: rec.schemaVersion, updated_at: rec.updatedAt, order_number: rec.orderNumber, client_token: rec.clientToken, payload: stripInternalCostsForMechanic(rec), client_payload: buildClientSafePayload(rec) }])
+      });
+      if (!res.ok) throw new Error('Błąd zapisu w Supabase.');
+      if (role === 'owner') {
+        await fetch(`${c.url}/rest/v1/teczki_finanse_owner?on_conflict=teczka_id`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': c.anonKey, 'Authorization': `Bearer ${cloudSession.access_token}`, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ teczka_id: rec.id, updated_at: rec.updatedAt, finance_payload: { lineItems: rec.lineItems } }])
+        });
+      }
+    }
+
+    async function sbFetchClientOrder(orderNumber, token) {
+      const c = getCloudConfig();
+      const res = await fetch(`${c.url}/rest/v1/rpc/get_client_order_view`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': c.anonKey },
+        body: JSON.stringify({ p_order_number: orderNumber, p_token: token })
+      });
+      if (!res.ok) throw new Error('Nie udało się pobrać podglądu zlecenia.');
+      return await res.json();
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('authTabStaff').classList.toggle('active-tab', tab === 'staff');
+      document.getElementById('authTabClient').classList.toggle('active-tab', tab === 'client');
+      document.getElementById('loginForm').style.display = tab === 'staff' ? 'flex' : 'none';
+      document.getElementById('clientLookupForm').style.display = tab === 'client' ? 'flex' : 'none';
+      document.getElementById('loginError').style.display = 'none';
+    }
+
+    async function initApp() {
+      const c = getCloudConfig();
+      const sbUrlEl = document.getElementById('sbUrlInput');
+      const sbKeyEl = document.getElementById('sbKeyInput');
+      if (sbUrlEl) sbUrlEl.value = c.url;
+      if (sbKeyEl) sbKeyEl.value = c.anonKey;
+
+      await ensureLocalAccounts();
+      loadCompanyConfig();
+      loadTheme();
+      loadAccent();
+
+      const info = document.getElementById('authModeInfo');
+      if (isCloudConfigured()) {
+        if (info) info.innerHTML = '<strong>Chmura aktywna:</strong> zaloguj się kontem Supabase albo użyj <em>Wgląd dla klienta</em>.';
+        try { cloudSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD_SESSION) || 'null'); } catch (_) {}
+        if (cloudSession?.access_token && await sbRefreshIfNeeded()) {
+          const role = cloudSession.user?.user_metadata?.role === 'mechanic' ? 'mechanic' : 'owner';
+          await enterWorkshop(cloudSession.user?.email || 'konto chmury', role);
+          return;
+        }
+      } else {
+        if (info) info.innerHTML = '<strong>Tryb lokalny (gotowy do pracy):</strong><br/>Właściciel: <code>wlasciciel</code> / hasło <code>owner2026</code><br/>Mechanik: <code>mechanik</code> / hasło <code>mech2026</code>';
+        try {
+          const savedSess = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.LOCAL_SESSION) || 'null');
+          if (savedSess?.user) { await enterWorkshop(savedSess.user, savedSess.role); return; }
+        } catch (_) {}
+      }
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const err = document.getElementById('loginError');
+      err.style.display = 'none';
+      try {
+        if (isCloudConfigured()) {
+          const s = await sbSignIn(u, p);
+          const role = s.user?.user_metadata?.role === 'mechanic' ? 'mechanic' : 'owner';
+          await enterWorkshop(s.user?.email || u, role);
+        } else {
+          const accounts = await ensureLocalAccounts();
+          const acc = accounts[u.toLowerCase()];
+          if (!acc) throw new Error('Nieznany login. Użyj: wlasciciel lub mechanik.');
+          if (await hashPassword(p, acc.salt) !== acc.passHash) throw new Error('Nieprawidłowe hasło.');
+          sessionStorage.setItem(STORAGE_KEYS.LOCAL_SESSION, JSON.stringify({ user: u, role: acc.role }));
+          await enterWorkshop(u, acc.role);
+        }
+      } catch (ex) {
+        err.textContent = ex.message || 'Błąd logowania.';
+        err.style.display = 'block';
+      }
+    });
+
+    document.getElementById('clientLookupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const orderNum = document.getElementById('clientOrderNumInput').value.trim();
+      const token = document.getElementById('clientTokenInput').value.trim().toUpperCase();
+      const err = document.getElementById('loginError');
+      err.style.display = 'none';
+      try {
+        let clientData = null;
+        if (isCloudConfigured()) clientData = await sbFetchClientOrder(orderNum, token);
+        else {
+          const found = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || '[]').map(migrateRecord).find(r => r.orderNumber === orderNum && (r.clientToken || '').toUpperCase() === token);
+          if (found) clientData = buildClientSafePayload(found);
+        }
+        if (!clientData) throw new Error('Nie znaleziono zlecenia lub kod dostępu jest nieprawidłowy.');
+        enterClientPortal(clientData);
+      } catch (ex) {
+        err.textContent = ex.message || 'Błąd weryfikacji.';
+        err.style.display = 'block';
+      }
+    });
+
+    async function enterWorkshop(userLabel, role) {
+      currentRole = role;
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').hidden = false;
+      document.getElementById('clientPortalView').style.display = 'none';
+      document.getElementById('staffTopActions').style.display = 'flex';
+      document.getElementById('clientTopActions').style.display = 'none';
+      document.getElementById('staffStickyBar').style.display = 'block';
+
+      const isOwner = role === 'owner';
+      document.getElementById('rolePill').textContent = isOwner ? 'Właściciel' : 'Mechanik';
+      document.getElementById('navSettingsBtn').style.display = isOwner ? 'inline-flex' : 'none';
+      document.getElementById('stickyBackupBtn').style.display = isOwner ? 'inline-flex' : 'none';
+      document.getElementById('stickyMoneyWrap').style.display = isOwner ? 'block' : 'none';
+      document.getElementById('ownerFinanceSummary').style.display = isOwner ? 'grid' : 'none';
+      document.getElementById('clientAccessCard').style.display = isOwner ? 'flex' : 'none';
+      document.getElementById('previewClientBtn').style.display = isOwner ? 'inline-flex' : 'none';
+
+      updateCloudPill();
+      applyCompanyBranding(userLabel);
+      loadLocalRecordsForRole();
+      if (isCloudConfigured() && cloudSession?.access_token) await syncWithCloud(false);
+      currentRecord = createEmptyRecord(computeNextOrderNumber());
+      populateForm(currentRecord);
+      renderArchiveList();
+      switchMainView('form');
+      showToast(`Zalogowano jako ${isOwner ? 'Właściciel' : 'Mechanik'}.`);
+    }
+
+    function enterClientPortal(clientPayload) {
+      currentRole = 'client';
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').hidden = false;
+      document.getElementById('staffTopActions').style.display = 'none';
+      document.getElementById('clientTopActions').style.display = 'flex';
+      document.getElementById('staffStickyBar').style.display = 'none';
+      document.getElementById('mainFormView').style.display = 'none';
+      document.getElementById('mainArchiveView').style.display = 'none';
+      document.getElementById('mainSettingsView').style.display = 'none';
+      document.getElementById('rolePill').textContent = 'Wgląd klienta';
+      const view = document.getElementById('clientPortalView');
+      view.style.display = 'block';
+      view.innerHTML = renderClientSummaryHtml(clientPayload);
+    }
+
+    function openClientPreviewModal() {
+      const safe = buildClientSafePayload(collectFormRecord());
+      const win = window.open('', '_blank', 'width=900,height=780');
+      if (!win) { showToast('Zezwól na otwieranie okien.'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><title>Podgląd klienta ${esc(safe.orderNumber)}</title><style>body{font-family:Segoe UI,sans-serif;padding:24px;color:#111;max-width:820px;margin:auto}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #bbb;padding:8px;text-align:left}</style></head><body>${renderClientSummaryHtml(safe)}</body></html>`);
+      win.document.close();
+    }
+
+    function renderClientSummaryHtml(c) {
+      const items = c.items || [];
+      const grandTotal = items.reduce((s, it) => s + Number(it.clientTotal || 0), 0);
+      return `<section class="sheet"><div class="sheet-title-bar"><h2>Zestawienie naprawy — Zlecenie ${esc(c.orderNumber || '-')}</h2><span class="pill ok">Status: ${esc(c.status || '-')}</span></div>
+        <div class="grid-3" style="margin-bottom:12px;"><div><strong>Data:</strong> ${esc(c.intakeDate || '-')}</div><div><strong>Pojazd:</strong> ${esc(c.vehicle?.make || '')} ${esc(c.vehicle?.model || '')}</div><div><strong>Nr rej.:</strong> ${esc(c.vehicle?.plate || '-')}</div></div>
+        <div class="section-label">Opis prac</div><p style="white-space:pre-wrap;">${esc(c.workDescription || 'Brak opisu.')}</p>
+        <div class="section-label">Części i czynności</div>
+        <table><thead><tr><th>Pozycja</th><th>Typ</th><th>Ilość</th><th>Cena jedn.</th><th>Wartość</th></tr></thead><tbody>
+        ${items.length ? items.map(it => `<tr><td>${esc(it.name)}</td><td>${esc(it.type)}</td><td>${Number(it.qty||0)}</td><td>${Number(it.clientUnitPrice||0).toFixed(2)} zł</td><td><strong>${Number(it.clientTotal||0).toFixed(2)} zł</strong></td></tr>`).join('') : '<tr><td colspan="5">Brak pozycji.</td></tr>'}
+        </tbody></table><div style="text-align:right;font-size:1.1rem;font-weight:900;margin-top:12px;">Razem: ${grandTotal.toFixed(2)} zł</div></section>`;
+    }
+
+    function logoutUser() {
+      cloudSession = null;
+      localStorage.removeItem(STORAGE_KEYS.CLOUD_SESSION);
+      sessionStorage.removeItem(STORAGE_KEYS.LOCAL_SESSION);
+      document.getElementById('loginPass').value = '';
+      document.getElementById('appShell').hidden = true;
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    function loadLocalRecordsForRole() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || '[]');
+        const finMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.FINANCE) || '{}');
+        records = (Array.isArray(raw) ? raw : []).map(item => {
+          const m = migrateRecord(item);
+          if (currentRole === 'owner' && finMap[m.id]?.lineItems) m.lineItems = finMap[m.id].lineItems;
+          return currentRole === 'owner' ? m : stripInternalCostsForMechanic(m);
+        });
+      } catch (_) { records = []; }
+      document.getElementById('archiveCount').textContent = records.length;
+    }
+
+    function persistLocalRecords(updatedRec) {
+      const existingRaw = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || '[]');
+      const map = new Map(existingRaw.map(r => [r.id, migrateRecord(r)]));
+      map.set(updatedRec.id, stripInternalCostsForMechanic(updatedRec));
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(Array.from(map.values())));
+      if (currentRole === 'owner') {
+        const finMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.FINANCE) || '{}');
+        finMap[updatedRec.id] = { lineItems: updatedRec.lineItems };
+        localStorage.setItem(STORAGE_KEYS.FINANCE, JSON.stringify(finMap));
+      }
+    }
+
+    async function saveCurrentTeczka() {
+      const rec = collectFormRecord();
+      const idx = records.findIndex(r => r.id === rec.id);
+      if (idx >= 0) records[idx] = rec; else records.unshift(rec);
+      currentRecord = rec;
+      persistLocalRecords(rec);
+      document.getElementById('archiveCount').textContent = records.length;
+      renderSmyczGrid(); renderArchiveList(); updateStickyBar();
+      if (isCloudConfigured() && cloudSession?.access_token) {
+        try { await sbUpsertWithRole(rec, currentRole); showToast(`Zapisano w chmurze (${rec.orderNumber}).`); return; }
+        catch (e) { showToast(`Zapisano lokalnie (${e.message})`); return; }
+      }
+      showToast(`Zapisano lokalnie (${rec.orderNumber}).`);
+    }
+
+    async function syncWithCloud(showMsg = true) {
+      if (!isCloudConfigured() || !cloudSession?.access_token) { if (showMsg) showToast('Brak połączenia z chmurą.'); return; }
+      try {
+        records = await sbFetchAllForRole(currentRole);
+        document.getElementById('archiveCount').textContent = records.length;
+        renderSmyczGrid(); renderArchiveList();
+        if (showMsg) showToast('Zsynchronizowano z chmurą.');
+      } catch (e) { if (showMsg) showToast(e.message || 'Błąd synchronizacji.'); }
+    }
+
+    function openGoogleCalendarQuickLink() {
+      const d = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
+      const t = document.getElementById('visitTime').value || '09:00';
+      const dur = parseInt(document.getElementById('visitDuration').value, 10) || 60;
+      const start = new Date(`${d}T${t}:00`);
+      const end = new Date(start.getTime() + dur * 60000);
+      const fmt = x => x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      const title = encodeURIComponent(`DSG: ${document.getElementById('carMake').value} ${document.getElementById('carModel').value} ${document.getElementById('carPlate').value}`.trim());
+      const details = encodeURIComponent(document.getElementById('visitNote').value || `Zlecenie ${document.getElementById('orderNumber').value}`);
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}`, '_blank');
+    }
+
+    function addLineItem(type = 'Część') {
+      currentRecord.lineItems.push({ id: 'li_' + Date.now(), name: '', type, qty: 1, partCostDiscounted: 0, partPriceClient: 0, mechanicLaborCost: 0, clientLaborPrice: 0 });
+      renderLineItemsTable();
+    }
+
+    function renderLineItemsTable() {
+      const thead = document.getElementById('itemsTableHead'), tbody = document.getElementById('itemsTableBody');
+      const isOwner = currentRole === 'owner';
+      thead.innerHTML = isOwner
+        ? `<tr><th style="width:24%">Nazwa</th><th style="width:12%">Typ</th><th style="width:8%">Ilość</th><th style="width:13%">Zakup części</th><th style="width:13%">Klient część</th><th style="width:13%">Koszt pracy</th><th style="width:13%">Klient praca</th><th style="width:4%"></th></tr>`
+        : `<tr><th style="width:52%">Część / czynność</th><th style="width:22%">Typ</th><th style="width:18%">Ilość</th><th style="width:8%"></th></tr>`;
+      tbody.innerHTML = '';
+      currentRecord.lineItems.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = isOwner
+          ? `<td><input type="text" class="li-name" value="${esc(it.name)}" oninput="recalcTotals()"/></td><td><select class="li-type" onchange="recalcTotals()"><option ${it.type==='Część'?'selected':''}>Część</option><option ${it.type==='Robocizna'?'selected':''}>Robocizna</option></select></td><td><input type="number" class="li-qty" min="0" step="0.5" value="${it.qty}" oninput="recalcTotals()"/></td><td><input type="number" class="li-cost-part" min="0" step="10" value="${it.partCostDiscounted}" oninput="recalcTotals()"/></td><td><input type="number" class="li-client-part" min="0" step="10" value="${it.partPriceClient}" oninput="recalcTotals()"/></td><td><input type="number" class="li-cost-mech" min="0" step="10" value="${it.mechanicLaborCost}" oninput="recalcTotals()"/></td><td><input type="number" class="li-client-labor" min="0" step="10" value="${it.clientLaborPrice}" oninput="recalcTotals()"/></td><td><button type="button" class="btn-sm danger-soft no-print" onclick="removeLineItem(${idx})">✕</button></td>`
+          : `<td><input type="text" class="li-name" value="${esc(it.name)}"/></td><td><select class="li-type"><option ${it.type==='Część'?'selected':''}>Część</option><option ${it.type==='Robocizna'?'selected':''}>Robocizna</option></select></td><td><input type="number" class="li-qty" min="0" step="0.5" value="${it.qty}"/></td><td><button type="button" class="btn-sm danger-soft no-print" onclick="removeLineItem(${idx})">✕</button></td>`;
+        tbody.appendChild(tr);
+      });
+      recalcTotals();
+    }
+
+    function removeLineItem(idx) {
+      currentRecord.lineItems.splice(idx, 1);
+      if (!currentRecord.lineItems.length) addLineItem('Część'); else renderLineItemsTable();
+    }
+
+    function recalcTotals() {
+      if (currentRole !== 'owner') return;
+      let partsCost = 0, partsClient = 0, mechCost = 0, laborClient = 0;
+      document.querySelectorAll('#itemsTableBody tr').forEach(tr => {
+        const qty = parseFloat(tr.querySelector('.li-qty')?.value) || 0;
+        partsCost += qty * (parseFloat(tr.querySelector('.li-cost-part')?.value) || 0);
+        partsClient += qty * (parseFloat(tr.querySelector('.li-client-part')?.value) || 0);
+        mechCost += qty * (parseFloat(tr.querySelector('.li-cost-mech')?.value) || 0);
+        laborClient += qty * (parseFloat(tr.querySelector('.li-client-labor')?.value) || 0);
+      });
+      const clientGrand = partsClient + laborClient;
+      const margin = clientGrand - (partsCost + mechCost);
+      document.getElementById('ownerFinanceSummary').innerHTML = `
+        <div>Części (zakup / klient):<br/><strong>${partsCost.toFixed(2)} zł / ${partsClient.toFixed(2)} zł</strong></div>
+        <div>Praca (koszt / klient):<br/><strong>${mechCost.toFixed(2)} zł / ${laborClient.toFixed(2)} zł</strong></div>
+        <div>Razem dla klienta:<br/><strong style="color:var(--accent);">${clientGrand.toFixed(2)} zł</strong></div>
+        <div>Zysk na zleceniu:<br/><strong style="color:var(--success);">${margin.toFixed(2)} zł</strong></div>`;
+      document.getElementById('stickyClientTotal').textContent = `${clientGrand.toFixed(2)} zł`;
+    }
+
+    function collectFormRecord() {
+      const kVal = parseInt(document.getElementById('keyTagInput').value, 10);
+      const isOwner = currentRole === 'owner';
+      const lineItems = Array.from(document.querySelectorAll('#itemsTableBody tr')).map((tr, i) => ({
+        id: (currentRecord.lineItems[i] || {}).id || ('li_' + i),
+        name: tr.querySelector('.li-name')?.value.trim() || '',
+        type: tr.querySelector('.li-type')?.value || 'Część',
+        qty: parseFloat(tr.querySelector('.li-qty')?.value) || 0,
+        partCostDiscounted: isOwner ? (parseFloat(tr.querySelector('.li-cost-part')?.value) || 0) : 0,
+        partPriceClient: isOwner ? (parseFloat(tr.querySelector('.li-client-part')?.value) || 0) : 0,
+        mechanicLaborCost: isOwner ? (parseFloat(tr.querySelector('.li-cost-mech')?.value) || 0) : 0,
+        clientLaborPrice: isOwner ? (parseFloat(tr.querySelector('.li-client-labor')?.value) || 0) : 0
+      }));
+      return migrateRecord({
+        ...currentRecord, updatedAt: new Date().toISOString(),
+        orderNumber: document.getElementById('orderNumber').value.trim() || computeNextOrderNumber(),
+        keyTag: (!isNaN(kVal) && kVal >= 1 && kVal <= 10) ? kVal : null,
+        intakeDate: document.getElementById('intakeDate').value,
+        status: document.getElementById('orderStatus').value,
+        owner: { name: document.getElementById('ownerName').value.trim(), address: document.getElementById('ownerAddress').value.trim(), phone: document.getElementById('ownerPhone').value.trim() },
+        vehicle: { make: document.getElementById('carMake').value.trim(), model: document.getElementById('carModel').value.trim(), plate: document.getElementById('carPlate').value.trim().toUpperCase(), mileage: document.getElementById('carMileage').value.trim(), engineDisplacement: document.getElementById('engineDisplacement').value.trim(), enginePower: document.getElementById('enginePower').value.trim(), gearboxModel: document.getElementById('gearboxModel').value.trim(), vin: document.getElementById('carVin').value.trim().toUpperCase() },
+        workDescription: document.getElementById('workDescription').value,
+        lineItems
+      });
+    }
+
+    function populateForm(r) {
+      document.getElementById('orderNumber').value = r.orderNumber || '';
+      document.getElementById('keyTagInput').value = r.keyTag ?? '';
+      document.getElementById('intakeDate').value = r.intakeDate || '';
+      document.getElementById('orderStatus').value = r.status || 'Przyjęte';
+      document.getElementById('ownerName').value = r.owner.name || '';
+      document.getElementById('ownerAddress').value = r.owner.address || '';
+      document.getElementById('ownerPhone').value = r.owner.phone || '';
+      document.getElementById('carMake').value = r.vehicle.make || '';
+      document.getElementById('carModel').value = r.vehicle.model || '';
+      document.getElementById('carPlate').value = r.vehicle.plate || '';
+      document.getElementById('carMileage').value = r.vehicle.mileage || '';
+      document.getElementById('engineDisplacement').value = r.vehicle.engineDisplacement || '';
+      document.getElementById('enginePower').value = r.vehicle.enginePower || '';
+      document.getElementById('gearboxModel').value = r.vehicle.gearboxModel || '';
+      document.getElementById('carVin').value = r.vehicle.vin || '';
+      document.getElementById('workDescription').value = r.workDescription || '';
+      document.getElementById('clientTokenDisplay').textContent = r.clientToken || '-';
+      renderSmyczGrid(); renderYesNoButtons(); renderDamagesAndPhotos(); renderLineItemsTable(); checkVehicleHistory(); updateStickyBar();
+    }
+
+    function regenerateClientToken() { currentRecord.clientToken = generateToken(14); document.getElementById('clientTokenDisplay').textContent = currentRecord.clientToken; showToast('Nowy kod wygenerowany.'); }
+    function computeNextOrderNumber() { return `${String(records.length + 1).padStart(3, '0')}/${new Date().getFullYear()}`; }
+    function startNewOrder(notify = false) { currentRecord = createEmptyRecord(computeNextOrderNumber()); populateForm(currentRecord); goToStep(1); switchMainView('form'); if (notify) showToast('Nowa karta przyjęcia.'); }
+
+    function renderSmyczGrid() {
+      const grid = document.getElementById('smyczGrid'), busyMap = {};
+      records.forEach(r => { if (r.id !== currentRecord.id && r.keyTag && r.status !== 'Wydane') busyMap[r.keyTag] = r; });
+      const selected = parseInt(document.getElementById('keyTagInput').value, 10);
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const b = busyMap[i], btn = document.createElement('button');
+        btn.type = 'button'; btn.className = `smycz-btn ${b ? 'busy' : 'free'} ${selected === i ? 'selected' : ''}`;
+        btn.innerHTML = `<span class="num">#${i}</span><span class="st">${b ? (b.vehicle.plate || 'Zajęta') : 'Wolna'}</span>`;
+        btn.onclick = () => { document.getElementById('keyTagInput').value = i; currentRecord.keyTag = i; renderSmyczGrid(); updateStickyBar(); };
+        grid.appendChild(btn);
+      }
+    }
+    function syncKeyFromInput() { const v = parseInt(document.getElementById('keyTagInput').value, 10); currentRecord.keyTag = (!isNaN(v) && v >= 1 && v <= 10) ? v : null; renderSmyczGrid(); updateStickyBar(); }
+    function clearKeyTag() { document.getElementById('keyTagInput').value = ''; currentRecord.keyTag = null; renderSmyczGrid(); updateStickyBar(); }
+    function setYesNo(key, val) { currentRecord.declarations[key] = val; renderYesNoButtons(); }
+    function renderYesNoButtons() {
+      document.querySelectorAll('.yn-btn').forEach(btn => {
+        const cur = currentRecord.declarations[btn.getAttribute('data-yn')], exp = btn.getAttribute('data-val') === 'TAK';
+        btn.classList.remove('active-yes', 'active-no');
+        if (cur === exp) btn.classList.add(exp ? 'active-yes' : 'active-no');
+      });
+    }
+
+    function checkVehicleHistory() {
+      const plate = (document.getElementById('carPlate').value || '').trim().toUpperCase();
+      const vin = (document.getElementById('carVin').value || '').trim().toUpperCase();
+      const banner = document.getElementById('vehicleHistoryBanner');
+      const matches = records.filter(r => r.id !== currentRecord.id && ((plate.length >= 4 && (r.vehicle.plate || '').toUpperCase() === plate) || (vin.length >= 6 && (r.vehicle.vin || '').toUpperCase() === vin)));
+      if (!matches.length) { banner.style.display = 'none'; return; }
+      banner.style.display = 'flex';
+      document.getElementById('vehicleHistoryText').innerHTML = `<strong>Historia pojazdu (${matches.length}):</strong> ostatnia wizyta ${esc(matches[0].intakeDate || '-')} • zlecenie <strong>${esc(matches[0].orderNumber)}</strong>`;
+      document.getElementById('openHistoryBtn').onclick = () => openRecord(matches[0].id);
+    }
+
+    function selectDamageCode(code, label, btnEl) {
+      selectedDmgCode = code; selectedDmgLabel = label;
+      document.querySelectorAll('[data-dmg-code]').forEach(b => b.classList.remove('active-tab'));
+      if (btnEl) btnEl.classList.add('active-tab');
+    }
+    function handleCarClick(ev) {
+      const rect = document.getElementById('carDiagram').getBoundingClientRect();
+      const x = Math.round(((ev.clientX - rect.left) / rect.width) * 640), y = Math.round(((ev.clientY - rect.top) / rect.height) * 280);
+      const zone = x < 160 ? 'Przód' : x > 485 ? 'Tył' : y < 92 ? 'Lewa strona' : y > 188 ? 'Prawa strona' : 'Dach';
+      currentRecord.damages.push({ id: 'dmg_' + Date.now(), x, y, code: selectedDmgCode, label: selectedDmgLabel, zone, photos: [] });
+      renderDamagesAndPhotos();
+    }
+    function removeDamagePoint(id) { currentRecord.damages = currentRecord.damages.filter(d => d.id !== id); renderDamagesAndPhotos(); }
+    function clearAllDamages() { currentRecord.damages = []; renderDamagesAndPhotos(); }
+    function triggerPhotoPicker(mode, damageId) { photoTarget = { mode, damageId }; document.getElementById('photoFileInput').click(); }
+
+    async function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 960; let w = img.width, h = img.height;
+            if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+            const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = reject; img.src = String(r.result);
+        };
+        r.onerror = reject; r.readAsDataURL(file);
+      });
+    }
+    async function handlePhotoFiles(ev) {
+      for (const f of Array.from(ev.target.files || [])) {
+        try {
+          const url = await compressImage(f);
+          if (photoTarget.mode === 'damage' && photoTarget.damageId) { const d = currentRecord.damages.find(x => x.id === photoTarget.damageId); if (d) d.photos.push(url); }
+          else currentRecord.generalPhotos.push(url);
+        } catch (_) {}
+      }
+      ev.target.value = ''; renderDamagesAndPhotos(); showToast('Dodano zdjęcie.');
+    }
+
+    function renderDamagesAndPhotos() {
+      const layer = document.getElementById('damageMarkersLayer'), list = document.getElementById('damagePointsList');
+      document.getElementById('damageCount').textContent = currentRecord.damages.length;
+      layer.innerHTML = '';
+      currentRecord.damages.forEach((d, idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `<circle cx="${d.x}" cy="${d.y}" r="13" fill="#1967e8" stroke="#fff" stroke-width="2"/><text x="${d.x}" y="${d.y+4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">${idx+1}[${esc(d.code)}]</text>`;
+        layer.appendChild(g);
+      });
+      list.innerHTML = currentRecord.damages.length ? currentRecord.damages.map((d, idx) => `
+        <div class="dmg-point-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>#${idx+1} ${esc(d.label)}</strong> • ${esc(d.zone)}</div>
+        <div class="no-print"><button type="button" class="btn-sm" onclick="triggerPhotoPicker('damage','${d.id}')">📷 (${(d.photos||[]).length})</button><button type="button" class="btn-sm danger-soft" onclick="removeDamagePoint('${d.id}')">✕</button></div></div>
+        <div class="photo-strip">${(d.photos||[]).map((src,pi)=>`<div class="photo-thumb"><img src="${src}"/><button type="button" onclick="currentRecord.damages.find(x=>x.id==='${d.id}').photos.splice(${pi},1);renderDamagesAndPhotos()">✕</button></div>`).join('')}</div></div>`).join('') : '<div style="color:var(--text-dim);font-size:.84rem;">Brak zaznaczonych punktów.</div>';
+      document.getElementById('generalPhotosCount').textContent = currentRecord.generalPhotos.length;
+      document.getElementById('generalPhotosStrip').innerHTML = currentRecord.generalPhotos.map((src, i) => `<div class="photo-thumb"><img src="${src}"/><button type="button" onclick="currentRecord.generalPhotos.splice(${i},1);renderDamagesAndPhotos()">✕</button></div>`).join('');
+    }
+
+    function startDictation(targetId, btnEl) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('Brak obsługi dyktowania.'); return; }
+      const rec = new SR(); rec.lang = 'pl-PL'; btnEl.classList.add('listening');
+      rec.onresult = (e) => { const el = document.getElementById(targetId), t = e.results[0][0].transcript; el.value = el.value ? `${el.value.trim()} ${t}` : t; };
+      rec.onend = () => btnEl.classList.remove('listening'); rec.start();
+    }
+
+    function handleVcdsDrop(ev) { ev.preventDefault(); document.getElementById('vcdsDropzone').classList.remove('dragover'); const f = ev.dataTransfer?.files?.[0]; if (f) readVcdsFile(f); }
+    function handleVcdsFileInput(ev) { const f = ev.target.files?.[0]; if (f) readVcdsFile(f); }
+    function readVcdsFile(file) { const r = new FileReader(); r.onload = () => parseVcdsLog(String(r.result || '')); r.readAsText(file, 'utf-8'); }
+    function loadSampleVcdsLog() { parseVcdsLog(`VIN: WVWZZZ3CZHE123456   Mileage: 178420km\nAddress 02: Auto Trans\n   Part No SW: 02E 300 051 R\n   Component: GSG DSG AG6\nP17BF - 000 - Play Protection`); }
+    function parseVcdsLog(text) {
+      const vinM = text.match(/\b([A-HJ-NPR-Z0-9]{17})\b/i), kmM = text.match(/Mileage:\s*([\d\s]+)\s*km/i), partM = text.match(/Part No[^:]*:\s*([A-Z0-9\s]+)/i), compM = text.match(/Component:\s*([^\r\n]+)/i);
+      const faults = text.split(/\r?\n/).filter(l => /\b(P[0-3U][0-9A-F]{3}|00\d{4})\b/i.test(l) || /Fault Found/i.test(l));
+      if (vinM) document.getElementById('carVin').value = vinM[1].toUpperCase();
+      if (kmM) document.getElementById('carMileage').value = kmM[1].replace(/\s+/g, '');
+      if (compM || partM) document.getElementById('gearboxModel').value = `${compM ? compM[1].trim() : ''} (${partM ? partM[1].trim() : ''})`.trim();
+      if (faults.length) { const d = document.getElementById('workDescription'); d.value = d.value.trim() ? `${d.value.trim()}\n\n[VCDS]\n${faults.join('\n')}` : `[VCDS]\n${faults.join('\n')}`; }
+      showToast('Wczytano dane z VCDS.');
+    }
+
+    function goToStep(step) {
+      const panels = [document.getElementById('stepPanel1'), document.getElementById('stepPanel2'), document.getElementById('stepPanel3')];
+      if (step === 'all') panels.forEach(p => p.style.display = 'block');
+      else panels.forEach((p, idx) => p.style.display = idx + 1 === Number(step) ? 'block' : 'none');
+      document.querySelectorAll('.step-nav button').forEach(b => b.classList.toggle('active-tab', b.getAttribute('data-step') === String(step)));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMainView(view) {
+      document.getElementById('mainFormView').style.display = view === 'form' ? 'block' : 'none';
+      document.getElementById('mainArchiveView').style.display = view === 'archive' ? 'block' : 'none';
+      document.getElementById('mainSettingsView').style.display = view === 'settings' ? 'block' : 'none';
+      document.getElementById('navFormBtn').classList.toggle('active-tab', view === 'form');
+      document.getElementById('navArchiveBtn').classList.toggle('active-tab', view === 'archive');
+      document.getElementById('navSettingsBtn').classList.toggle('active-tab', view === 'settings');
+    }
+
+    function updateStickyBar() {
+      document.getElementById('stickyOrder').textContent = document.getElementById('orderNumber').value || '-';
+      const k = document.getElementById('keyTagInput').value;
+      document.getElementById('stickyKey').textContent = k ? `#${k}` : 'brak';
+      document.getElementById('stickyStatus').textContent = document.getElementById('orderStatus').value;
+    }
+
+    function renderArchiveList() {
+      const q = (document.getElementById('archiveSearch')?.value || '').toLowerCase().trim();
+      const st = document.getElementById('archiveStatusFilter')?.value || '';
+      const filtered = records.filter(r => (!st || r.status === st) && (!q || [r.orderNumber, r.status, r.owner.name, r.owner.phone, r.vehicle.make, r.vehicle.model, r.vehicle.plate, r.vehicle.vin, r.vehicle.gearboxModel].join(' ').toLowerCase().includes(q)));
+      document.getElementById('archiveList').innerHTML = filtered.length ? filtered.map(r => `
+        <div class="teczka-item">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div><strong>Zlecenie ${esc(r.orderNumber)}</strong> • ${esc(r.intakeDate || '-')} <span class="pill">${esc(r.status)}</span> ${r.keyTag ? `<span class="pill">Kluczyk #${r.keyTag}</span>` : ''}</div>
+            ${currentRole === 'owner' ? `<span class="pill">Kod klienta: <code>${esc(r.clientToken || '-')}</code></span>` : ''}
+          </div>
+          <div style="font-size:.88rem;margin-bottom:6px;"><strong>${esc(r.vehicle.make || '')} ${esc(r.vehicle.model || '')}</strong> ${r.vehicle.plate ? `• <strong>${esc(r.vehicle.plate)}</strong>` : ''} ${r.vehicle.gearboxModel ? `• <code>${esc(r.vehicle.gearboxModel)}</code>` : ''}</div>
+          <button type="button" class="btn-sm primary" onclick="openRecord('${r.id}')">📂 Otwórz teczkę</button>
+        </div>`).join('') : '<div style="color:var(--text-dim);">Brak teczek.</div>';
+    }
+
+    function openRecord(id) {
+      const found = records.find(r => r.id === id);
+      if (!found) return;
+      currentRecord = migrateRecord(found); populateForm(currentRecord); goToStep(1); switchMainView('form');
+    }
+
+    function updateCloudPill() {
+      const el = document.getElementById('cloudPill');
+      if (isCloudConfigured() && cloudSession?.access_token) { el.textContent = 'Chmura OK'; el.className = 'pill ok'; }
+      else { el.textContent = 'Tryb lokalny'; el.className = 'pill warn'; }
+    }
+
+    function saveCloudConfig() {
+      const url = document.getElementById('sbUrlInput').value.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+      const anonKey = document.getElementById('sbKeyInput').value.trim();
+      localStorage.setItem(STORAGE_KEYS.CLOUD, JSON.stringify({ url, anonKey }));
+      document.getElementById('sbUrlInput').value = url;
+      updateCloudPill();
+      showToast('Zapisano ustawienia Supabase.');
+    }
+
+    function loadTheme() {
+      const isLight = localStorage.getItem(STORAGE_KEYS.THEME) === 'light';
+      document.body.classList.toggle('theme-light', isLight);
+      const label = isLight ? '🌙 Noc' : '☀️ Dzień';
+      document.getElementById('themeBtn').textContent = label;
+      document.getElementById('themeBtnClient').textContent = label;
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('theme-light');
+      localStorage.setItem(STORAGE_KEYS.THEME, isLight ? 'light' : 'dark');
+      const label = isLight ? '🌙 Noc' : '☀️ Dzień';
+      document.getElementById('themeBtn').textContent = label;
+      document.getElementById('themeBtnClient').textContent = label;
+    }
+
+    function loadAccent() { setAccent(localStorage.getItem(STORAGE_KEYS.ACCENT) || 'blue', false); }
+    function setAccent(name, save = true) {
+      document.body.setAttribute('data-accent', name);
+      document.querySelectorAll('[data-accent-opt]').forEach(b => b.classList.toggle('active', b.getAttribute('data-accent-opt') === name));
+      if (save) localStorage.setItem(STORAGE_KEYS.ACCENT, name);
+    }
+
+    function loadCompanyConfig() { try { companyConfig = { ...DEFAULT_COMPANY, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPANY) || '{}') }; } catch (_) {} applyCompanyBranding(); }
+    function applyCompanyBranding(userLabel = '') {
+      document.getElementById('headerBrandName').textContent = companyConfig.name;
+      document.getElementById('headerBrandSub').textContent = `${companyConfig.subtitle}${userLabel ? ' • ' + userLabel : ''}`;
+      document.getElementById('authBrandTitle').textContent = companyConfig.name;
+      const cn = document.getElementById('companyNameInput'), cs = document.getElementById('companySubInput');
+      if (cn) cn.value = companyConfig.name;
+      if (cs) cs.value = companyConfig.subtitle;
+      const logoHtml = companyConfig.logoDataUrl ? `<img src="${companyConfig.logoDataUrl}" alt="Logo" />` : 'DSG';
+      document.getElementById('headerLogoBox').innerHTML = logoHtml;
+      document.getElementById('authLogoBox').innerHTML = logoHtml;
+    }
+    function saveCompanyConfig() {
+      companyConfig.name = document.getElementById('companyNameInput').value.trim() || DEFAULT_COMPANY.name;
+      companyConfig.subtitle = document.getElementById('companySubInput').value.trim() || DEFAULT_COMPANY.subtitle;
+      localStorage.setItem(STORAGE_KEYS.COMPANY, JSON.stringify(companyConfig));
+      applyCompanyBranding();
+    }
+    function handleLogoUpload(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { companyConfig.logoDataUrl = String(r.result || ''); localStorage.setItem(STORAGE_KEYS.COMPANY, JSON.stringify(companyConfig)); applyCompanyBranding(); }; r.readAsDataURL(f);
+    }
+    function resetLogo() { companyConfig.logoDataUrl = ''; localStorage.setItem(STORAGE_KEYS.COMPANY, JSON.stringify(companyConfig)); applyCompanyBranding(); }
+
+    function exportBackupJSON() {
+      if (currentRole !== 'owner') return;
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), schemaVersion: SCHEMA_VERSION, company: companyConfig, records }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `dsg-serwis-kopia-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+    }
+    function handleImportBackup(ev) {
+      if (currentRole !== 'owner') return;
+      const f = ev.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          const list = Array.isArray(JSON.parse(String(r.result || '{}')).records) ? JSON.parse(String(r.result)).records.map(migrateRecord) : [];
+          for (const item of list) { persistLocalRecords(item); if (isCloudConfigured() && cloudSession?.access_token) await sbUpsertWithRole(item, 'owner'); }
+          loadLocalRecordsForRole(); renderArchiveList(); showToast(`Zaimportowano ${list.length} teczek.`);
+        } catch (_) { showToast('Błąd pliku JSON.'); }
+      };
+      r.readAsText(f, 'utf-8'); ev.target.value = '';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+    initApp();
+  </script>
+</body>
+</html>
