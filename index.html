@@ -3,37 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DSG SERWIS — Karta Przyjęcia i Teczki Pojazdów</title>
+  <title>DSG SERWIS — Karta Przyjęcia, Teczki i Kalendarz Google</title>
+  <!-- Google Identity Services (OAuth 2.0) dla dwustronnej synchronizacji z Kalendarzem Google -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg-main: #0b111c;
-      --bg-surface: #121b2a;
-      --bg-surface-2: #182336;
-      --bg-input: #0e1624;
-      --border: #25334a;
-      --border-strong: #394f70;
-      --text-main: #eef3fb;
+      --bg-main: #090e17;
+      --bg-surface: #111a28;
+      --bg-surface-2: #172336;
+      --bg-input: #0c1420;
+      --border: #233249;
+      --border-strong: #354c6e;
+      --text-main: #f1f5f9;
       --text-muted: #9eb0cc;
       --text-dim: #6f819e;
+
       --accent: #2575fc;
       --accent-2: #38bdf8;
-      --accent-glow: rgba(37, 117, 252, 0.24);
+      --accent-glow: rgba(37, 117, 252, 0.22);
       --logo-grad: linear-gradient(135deg, #4da3ff 0%, #1d63dc 60%, #0e3a8a 100%);
+
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.14);
       --warning: #f59e0b;
       --warning-bg: rgba(245, 158, 11, 0.14);
       --danger: #f87171;
       --danger-bg: rgba(248, 113, 113, 0.14);
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
 
     body.theme-light {
-      --bg-main: #eef2f6;
+      --bg-main: #f1f5f9;
       --bg-surface: #ffffff;
-      --bg-surface-2: #f5f8fc;
+      --bg-surface-2: #f8fafc;
       --bg-input: #ffffff;
       --border: #d5dde8;
       --border-strong: #9fb0c6;
@@ -46,42 +51,109 @@
       --warning-bg: rgba(217, 119, 6, 0.12);
       --danger: #dc2626;
       --danger-bg: rgba(220, 38, 38, 0.11);
-      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
-    body[data-accent="blue"] { --accent:#2575fc; --accent-2:#38bdf8; --accent-glow:rgba(37,117,252,.24); --logo-grad:linear-gradient(135deg,#4da3ff,#1d63dc 60%,#0e3a8a); }
-    body[data-accent="amber"] { --accent:#f59e0b; --accent-2:#fbbf24; --accent-glow:rgba(245,158,11,.24); --logo-grad:linear-gradient(135deg,#fbbf24,#d97706 65%,#92400e); }
-    body[data-accent="emerald"] { --accent:#10b981; --accent-2:#34d399; --accent-glow:rgba(16,185,129,.24); --logo-grad:linear-gradient(135deg,#34d399,#059669 65%,#065f46); }
-    body[data-accent="red"] { --accent:#ef4444; --accent-2:#f87171; --accent-glow:rgba(239,68,68,.24); --logo-grad:linear-gradient(135deg,#f87171,#dc2626 65%,#7f1d1d); }
-    body[data-accent="violet"] { --accent:#8b5cf6; --accent-2:#a78bfa; --accent-glow:rgba(139,92,246,.24); --logo-grad:linear-gradient(135deg,#a78bfa,#7c3aed 65%,#4c1d95); }
+    body[data-accent="blue"] { --accent:#2575fc; --accent-2:#38bdf8; --accent-glow:rgba(37,117,252,.22); --logo-grad:linear-gradient(135deg,#4da3ff,#1d63dc 60%,#0e3a8a); }
+    body[data-accent="amber"] { --accent:#f59e0b; --accent-2:#fbbf24; --accent-glow:rgba(245,158,11,.22); --logo-grad:linear-gradient(135deg,#fbbf24,#d97706 65%,#92400e); }
+    body[data-accent="emerald"] { --accent:#10b981; --accent-2:#34d399; --accent-glow:rgba(16,185,129,.22); --logo-grad:linear-gradient(135deg,#34d399,#059669 65%,#065f46); }
+    body[data-accent="red"] { --accent:#ef4444; --accent-2:#f87171; --accent-glow:rgba(239,68,68,.22); --logo-grad:linear-gradient(135deg,#f87171,#dc2626 65%,#7f1d1d); }
+    body[data-accent="violet"] { --accent:#8b5cf6; --accent-2:#a78bfa; --accent-glow:rgba(139,92,246,.22); --logo-grad:linear-gradient(135deg,#a78bfa,#7c3aed 65%,#4c1d95); }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; background: var(--bg-main); color: var(--text-main); line-height: 1.45; padding-bottom: 92px; transition: background .2s, color .2s; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.48;
+      padding-bottom: 94px;
+      transition: background .2s ease, color .2s ease;
+    }
 
-    .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { width: 100%; max-width: 470px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-    .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    /* EKRAN LOGOWANIA */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, var(--accent-glow), transparent 45%), var(--bg-main);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .auth-note { margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border); font-size: .78rem; color: var(--text-muted); }
+    .auth-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      font-size: .79rem;
+      color: var(--text-muted);
+    }
     .app-shell[hidden] { display: none !important; }
 
-    .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
-    .topbar-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo-box { width: 46px; height: 46px; border-radius: 10px; background: var(--logo-grad); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); font-size: .92rem; }
+    .brand-logo-box {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--logo-grad); color: #fff; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,.15);
+      font-size: .92rem; letter-spacing: .5px;
+    }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 3px; }
     .brand-title { font-size: 1.06rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .brand-sub { font-size: .78rem; color: var(--text-muted); }
+    .brand-sub { font-size: .77rem; color: var(--text-muted); }
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-    .pill { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 4px; }
+    .pill {
+      font-size: .71rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
     .pill.ok { background: var(--success-bg); color: var(--success); border-color: rgba(34,197,94,.35); }
     .pill.warn { background: var(--warning-bg); color: var(--warning); border-color: rgba(245,158,11,.35); }
     .pill.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248,113,113,.35); }
     .pill.role { background: var(--accent-glow); color: var(--accent-2); border-color: var(--accent); }
 
-    button { font-family: inherit; font-size: .86rem; font-weight: 600; border: 1px solid var(--border-strong); background: var(--bg-surface-2); color: var(--text-main); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; transition: all .15s; }
+    button {
+      font-family: inherit; font-size: .85rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-surface-2);
+      color: var(--text-main); padding: 8px 13px; border-radius: var(--radius-sm);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; min-height: 40px; transition: all .15s ease;
+    }
     button:hover { border-color: var(--accent); background: var(--accent-glow); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover { filter: brightness(1.08); }
     button.success { background: var(--success); border-color: var(--success); color: #fff; }
@@ -89,30 +161,45 @@
     button.active-tab { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-sm { min-height: 34px; padding: 5px 10px; font-size: .79rem; }
 
-    .container { max-width: 1260px; margin: 16px auto 0; padding: 0 16px; }
+    .container { max-width: 1320px; margin: 18px auto 0; padding: 0 18px; }
     .step-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
     .step-nav button { white-space: nowrap; flex: 1 0 auto; font-size: .84rem; }
 
-    .sheet { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
-    .sheet-title-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 16px; }
-    .sheet-title-bar h1, .sheet-title-bar h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
-    .section-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--accent-2); border-bottom: 1px solid var(--border); padding-bottom: 5px; margin: 18px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sheet-title-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .sheet-title-bar h1, .sheet-title-bar h2 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .section-label {
+      font-size: .77rem; font-weight: 800; text-transform: uppercase; letter-spacing: .6px;
+      color: var(--accent-2); border-bottom: 1px solid var(--border); padding-bottom: 6px;
+      margin: 20px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
     .section-label:first-child { margin-top: 0; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: .78rem; font-weight: 600; color: var(--text-muted); }
     .input-wrap { position: relative; display: flex; align-items: center; }
 
-    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], input[type="url"], select, textarea {
       width: 100%; font-family: inherit; font-size: .93rem; color: var(--text-main);
       background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm); padding: 9px 11px; min-height: 42px;
+      transition: border-color .15s, box-shadow .15s;
     }
     textarea { min-height: 98px; resize: vertical; padding-right: 44px; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
@@ -120,6 +207,7 @@
     .mic-btn { position: absolute; right: 6px; top: 6px; min-height: 30px; width: 30px; padding: 0; border-radius: 6px; font-size: .88rem; }
     .mic-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; }
 
+    /* SMYCZ 1-10 */
     .smycz-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
     @media (max-width: 840px) { .smycz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .smycz-btn { flex-direction: column; gap: 2px; padding: 8px 4px; min-height: 58px; font-size: .78rem; border-radius: 10px; }
@@ -129,12 +217,26 @@
     .smycz-btn.busy { background: var(--danger-bg); border-color: rgba(248,113,113,.45); color: var(--danger); }
     .smycz-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
+    /* TABLICA PL */
+    .pl-plate {
+      display: inline-flex; align-items: stretch; border-radius: 5px; overflow: hidden;
+      border: 1.5px solid #111; background: #fff; color: #111; font-weight: 900;
+      font-family: "Consolas", "Segoe UI", monospace; letter-spacing: .8px; font-size: .82rem; line-height: 1;
+    }
+    .pl-plate::before {
+      content: "PL"; display: flex; align-items: flex-end; justify-content: center;
+      background: #003399; color: #fff; font-size: .52rem; font-weight: 800; padding: 2px 4px;
+    }
+    .pl-plate span { padding: 4px 7px; }
+
+    /* YES/NO */
     .yn-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; background: var(--bg-surface-2); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .yn-title { font-size: .84rem; font-weight: 700; }
     .yn-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .yn-btn.active-yes { background: var(--success); border-color: var(--success); color: #fff; }
     .yn-btn.active-no { background: var(--danger); border-color: var(--danger); color: #fff; }
 
+    /* USZKODZENIA */
     .damage-grid { display: grid; grid-template-columns: minmax(280px, 1.3fr) minmax(240px, 1fr); gap: 14px; align-items: start; }
     @media (max-width: 820px) { .damage-grid { grid-template-columns: 1fr; } }
     .diagram-box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-surface-2); padding: 12px; user-select: none; }
@@ -152,23 +254,51 @@
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
     th { font-size: .73rem; text-transform: uppercase; color: var(--text-muted); }
 
-    .finance-summary { margin-top: 14px; padding: 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-strong); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: .88rem; }
+    .finance-summary {
+      margin-top: 14px; padding: 14px; border-radius: var(--radius-sm);
+      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: .88rem;
+    }
     @media (max-width: 780px) { .finance-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .client-share-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--accent-glow); border: 1px solid var(--accent); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; }
-    .cal-box { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-strong); }
+    .client-share-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--accent-glow); border: 1px solid var(--accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem;
+    }
+    .cal-box {
+      margin-top: 12px; padding: 14px; border-radius: var(--radius-sm);
+      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
+    }
+    .cal-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .cal-layout { grid-template-columns: 1fr; } }
+    .cal-event-card {
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm); padding: 12px; background: var(--bg-surface-2); margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cal-event-card.linked { border-left-color: var(--success); }
+
     .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
 
-    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-surface); border-top: 1px solid var(--border-strong); box-shadow: 0 -6px 22px rgba(0,0,0,.25); }
-    .sticky-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-surface); border-top: 1px solid var(--border-strong); box-shadow: 0 -6px 22px rgba(0,0,0,.28); }
+    .sticky-inner { max-width: 1320px; margin: 0 auto; padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
-    .teczka-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); margin-bottom: 10px; }
+    .teczka-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); margin-bottom: 10px; transition: border-color .15s; }
+    .teczka-item:hover { border-color: var(--accent); }
+
     .accent-picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .accent-swatch { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--bg-surface-2); color: var(--text-main); cursor: pointer; font-size: .82rem; font-weight: 700; min-height: 38px; }
     .accent-swatch .dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
     .accent-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-    .toast { position: fixed; top: 76px; right: 16px; z-index: 60; background: var(--bg-surface); border: 1.5px solid var(--accent); color: var(--text-main); padding: 11px 15px; border-radius: var(--radius-sm); box-shadow: var(--shadow); font-size: .86rem; font-weight: 700; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: all .2s; }
+    .toast {
+      position: fixed; top: 76px; right: 16px; z-index: 60;
+      background: var(--bg-surface); border: 1.5px solid var(--accent); color: var(--text-main);
+      padding: 11px 16px; border-radius: var(--radius-sm); box-shadow: var(--shadow);
+      font-size: .86rem; font-weight: 700; opacity: 0; transform: translateY(-6px);
+      pointer-events: none; transition: all .2s ease; max-width: 380px;
+    }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
@@ -221,8 +351,8 @@
         <button type="submit" class="primary" style="width:100%;">Otwórz podgląd naprawy</button>
       </form>
 
-      <div id="loginError" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:10px; display:none;"></div>
-      <div class="auth-note" id="authModeInfo">Ładowanie...</div>
+      <div id="loginError" style="color:var(--danger); font-size:.84rem; font-weight:700; margin-top:10px; display:none;"></div>
+      <div class="auth-note" id="authModeInfo">Ładowanie konfiguracji...</div>
     </div>
   </section>
 
@@ -237,6 +367,7 @@
               <span id="headerBrandName">DSG SERWIS</span>
               <span class="pill role" id="rolePill">Właściciel</span>
               <span class="pill warn" id="cloudPill">Tryb lokalny</span>
+              <span class="pill warn" id="gcalTopPill" style="cursor:pointer;" onclick="switchMainView('calendar')" title="Przejdź do zakładki Kalendarz">GCal: niepołączono</span>
             </div>
             <div class="brand-sub" id="headerBrandSub">Serwis skrzyń biegów grupy VAG</div>
           </div>
@@ -245,7 +376,8 @@
         <div class="top-actions no-print" id="staffTopActions">
           <button id="navFormBtn" class="active-tab" onclick="switchMainView('form')">📄 Karta</button>
           <button id="navArchiveBtn" onclick="switchMainView('archive')">🗂️ Teczki (<span id="archiveCount">0</span>)</button>
-          <button id="navSyncBtn" onclick="syncWithCloud(true)" title="Synchronizuj z chmurą">🔄 Sync</button>
+          <button id="navCalendarBtn" onclick="switchMainView('calendar')">📅 Kalendarz</button>
+          <button id="navSyncBtn" onclick="syncAll()" title="Synchronizuj Supabase i Kalendarz Google">🔄 Sync</button>
           <button id="navSettingsBtn" onclick="switchMainView('settings')">⚙️ Ustawienia</button>
           <button onclick="toggleTheme()" id="themeBtn">☀️ Dzień</button>
           <button class="danger-soft" onclick="logoutUser()">🔒 Wyloguj</button>
@@ -312,16 +444,22 @@
         </div>
         <div id="smyczGrid" class="smycz-grid no-print"></div>
 
+        <!-- TERMIN WIZYTY + DWUSTRONNA SYNCHRONIZACJA GOOGLE CALENDAR -->
         <div class="cal-box no-print">
-          <div class="section-label" style="margin-top:0;"><span>📅 Termin wizyty i Kalendarz Google</span></div>
+          <div class="section-label" style="margin-top:0;">
+            <span>📅 Termin wizyty i Kalendarz Google</span>
+            <span class="pill" id="calEventStatusPill">Brak powiązania z wydarzeniem</span>
+          </div>
           <div class="grid-4">
             <div class="field"><label for="visitDate">Data wizyty / odbioru</label><input type="date" id="visitDate" /></div>
             <div class="field"><label for="visitTime">Godzina</label><input type="time" id="visitTime" value="09:00" /></div>
             <div class="field"><label for="visitDuration">Czas trwania (min)</label><input type="number" id="visitDuration" min="15" step="15" value="60" /></div>
             <div class="field"><label for="visitNote">Notatka do kalendarza</label><input type="text" id="visitNote" placeholder="np. Diagnostyka DSG" /></div>
           </div>
-          <div style="margin-top:10px;">
-            <button type="button" class="btn-sm primary" onclick="openGoogleCalendarQuickLink()">📅 Dodaj / otwórz w Kalendarzu Google</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn-sm primary" onclick="pushCurrentToGoogleCalendar()">⬆️ Wyślij / aktualizuj w Google (API)</button>
+            <button type="button" class="btn-sm" onclick="openGoogleCalendarQuickLink()">🔗 Szybki link (bez API)</button>
+            <button type="button" class="btn-sm danger-soft" id="unlinkGcalBtn" style="display:none;" onclick="unlinkCurrentGcalEvent()">Odłącz wydarzenie</button>
           </div>
         </div>
 
@@ -489,10 +627,66 @@
       </section>
     </main>
 
+    <!-- WIDOK KALENDARZA (DWUSTRONNA INTEGRACJA GOOGLE CALENDAR API) -->
+    <main id="mainCalendarView" class="container" style="display:none;">
+      <section class="sheet">
+        <div class="sheet-title-bar">
+          <h2>📅 Kalendarz Google (Dwustronna synchronizacja)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm primary" id="gcalConnectBtn" onclick="connectGoogleCalendar()">🔐 Połącz z Google Calendar</button>
+            <button type="button" class="btn-sm" id="gcalRefreshBtn" onclick="loadGoogleCalendarEvents(true)">🔄 Odśwież wydarzenia</button>
+            <button type="button" class="btn-sm danger-soft" id="gcalDisconnectBtn" style="display:none;" onclick="disconnectGoogleCalendar()">Rozłącz</button>
+            <a href="https://calendar.google.com" target="_blank" rel="noopener" style="text-decoration:none;">
+              <button type="button" class="btn-sm">↗️ Otwórz w Google</button>
+            </a>
+          </div>
+        </div>
+
+        <div class="cal-box" style="margin-top:0; margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-size:.86rem;">
+              Status API: <span class="pill warn" id="gcalViewStatusPill">Niepołączono</span>
+              <span id="gcalAccountInfo" style="color:var(--text-muted); margin-left:6px;"></span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <label style="font-size:.8rem; color:var(--text-muted);">Zakres dni:</label>
+              <select id="gcalRangeSelect" style="min-height:34px; padding:4px 8px; width:auto;" onchange="loadGoogleCalendarEvents(false)">
+                <option value="14">Następne 14 dni</option>
+                <option value="30" selected>Następne 30 dni</option>
+                <option value="60">Następne 60 dni</option>
+                <option value="90">Następne 90 dni</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-layout">
+          <div>
+            <div class="section-label" style="margin-top:0;">
+              <span>Nadchodzące wydarzenia z Kalendarza Google</span>
+              <span class="pill" id="gcalEventsCount">0</span>
+            </div>
+            <div id="gcalEventsList">
+              <div style="color:var(--text-muted); font-size:.88rem; padding:14px; border:1px dashed var(--border-strong); border-radius:var(--radius-sm);">
+                Aby pobrać wydarzenia z Kalendarza Google i móc zamieniać je w teczki (oraz wysyłać zmiany w drugą stronę), wpisz swój <strong>Google OAuth Client ID</strong> w zakładce <strong>⚙️ Ustawienia</strong> i kliknij <strong>🔐 Połącz z Google Calendar</strong>.
+              </div>
+            </div>
+
+            <div id="gcalEmbedWrap" style="margin-top:16px;"></div>
+          </div>
+
+          <div>
+            <div class="section-label" style="margin-top:0;">Wizyty zapisane w teczkach aplikacji</div>
+            <div id="appCalendarList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <!-- WIDOK USTAWIEŃ -->
     <main id="mainSettingsView" class="container" style="display:none;">
       <section class="sheet">
-        <div class="sheet-title-bar"><h2>⚙️ Ustawienia systemu i chmury</h2></div>
+        <div class="sheet-title-bar"><h2>⚙️ Ustawienia systemu, Supabase i Kalendarza Google</h2></div>
 
         <div class="section-label">Połączenie ze wspólną bazą (Supabase)</div>
         <div class="grid-2">
@@ -506,8 +700,32 @@
           </div>
         </div>
         <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="primary" onclick="saveCloudConfig()">💾 Zapisz konfigurację chmury</button>
+          <button type="button" class="primary" onclick="saveCloudConfig()">💾 Zapisz konfigurację Supabase</button>
           <button type="button" onclick="syncWithCloud(true)">🔄 Testuj / Synchronizuj</button>
+        </div>
+
+        <div class="section-label">Dwustronna integracja z Kalendarzem Google (OAuth 2.0 API)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="gcalClientIdInput">Google OAuth Client ID (z Google Cloud Console)</label>
+            <input type="text" id="gcalClientIdInput" placeholder="xxxxxx.apps.googleusercontent.com" />
+          </div>
+          <div class="field">
+            <label for="gcalCalendarIdInput">ID Kalendarza (domyślnie: primary)</label>
+            <input type="text" id="gcalCalendarIdInput" value="primary" placeholder="primary lub adres@group.calendar.google.com" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="gcalEmbedInput">Opcjonalny podgląd &lt;iframe&gt; Kalendarza Google (URL lub cały kod iframe)</label>
+          <input type="text" id="gcalEmbedInput" placeholder="https://calendar.google.com/calendar/embed?src=..." />
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="primary" onclick="saveGcalConfig()">💾 Zapisz ustawienia Kalendarza Google</button>
+          <button type="button" onclick="connectGoogleCalendar()">🔐 Autoryzuj konto Google</button>
+        </div>
+        <div class="auth-note">
+          W <strong>Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID</strong> dodaj w sekcji <em>Authorized JavaScript origins</em> swój adres:<br />
+          <code>https://moonsagit81.github.io</code>
         </div>
 
         <div class="section-label">Dane i wygląd warsztatu</div>
@@ -557,14 +775,17 @@
   </div>
 
   <script>
-    const SCHEMA_VERSION = 4;
+    const SCHEMA_VERSION = 5;
     const DEFAULT_COMPANY = { name: 'DSG SERWIS', subtitle: 'Serwis skrzyń biegów grupy VAG', logoDataUrl: '' };
+    const GCAL_SCOPE = 'https://www.googleapis.com/auth/calendar.events';
+
     const STORAGE_KEYS = {
       RECORDS: 'dsg_serwis_records_v4',
       FINANCE: 'dsg_serwis_finance_v4',
       COMPANY: 'dsg_serwis_company_v1',
       CLOUD: 'dsg_serwis_cloud_v1',
       CLOUD_SESSION: 'dsg_serwis_sb_session_v1',
+      GCAL_CONFIG: 'dsg_serwis_gcal_config_v1',
       LOCAL_AUTH: 'dsg_serwis_local_auth_v4',
       LOCAL_SESSION: 'dsg_serwis_local_session_v4',
       THEME: 'dsg_serwis_theme_v1',
@@ -579,6 +800,11 @@
     let photoTarget = { mode: 'general', damageId: null };
     let companyConfig = { ...DEFAULT_COMPANY };
     let cloudSession = null;
+
+    // Stan Google Calendar OAuth
+    let gcalTokenClient = null;
+    let gcalAccessToken = null;
+    let gcalEventsCache = [];
 
     function generateToken(len = 14) {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -596,6 +822,11 @@
         orderNumber,
         keyTag: null,
         intakeDate: new Date().toISOString().slice(0, 10),
+        visitDate: '',
+        visitTime: '09:00',
+        visitDuration: 60,
+        visitNote: '',
+        googleEventId: '',
         status: 'Przyjęte',
         owner: { name: '', address: '', phone: '' },
         vehicle: { make: '', model: '', plate: '', mileage: '', engineDisplacement: '', enginePower: '', gearboxModel: '', vin: '' },
@@ -652,6 +883,7 @@
       };
     }
 
+    /* ================= SUPABASE ================= */
     function getCloudConfig() {
       try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD) || '{}');
@@ -757,6 +989,321 @@
       return await res.json();
     }
 
+    /* ================= GOOGLE CALENDAR API (OAuth 2.0) ================= */
+    function getGcalConfig() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.GCAL_CONFIG) || '{}');
+        return {
+          clientId: (s.clientId || '').trim(),
+          calendarId: (s.calendarId || 'primary').trim() || 'primary',
+          embedUrl: (s.embedUrl || '').trim()
+        };
+      } catch (_) { return { clientId: '', calendarId: 'primary', embedUrl: '' }; }
+    }
+
+    function saveGcalConfig() {
+      const clientId = (document.getElementById('gcalClientIdInput').value || '').trim();
+      const calendarId = (document.getElementById('gcalCalendarIdInput').value || 'primary').trim() || 'primary';
+      let embedUrl = (document.getElementById('gcalEmbedInput').value || '').trim();
+      const m = embedUrl.match(/src=["']([^"']+)["']/i);
+      if (m) embedUrl = m[1];
+      document.getElementById('gcalEmbedInput').value = embedUrl;
+      localStorage.setItem(STORAGE_KEYS.GCAL_CONFIG, JSON.stringify({ clientId, calendarId, embedUrl }));
+      gcalTokenClient = null;
+      updateGcalStatusUI();
+      showToast('Zapisano ustawienia Kalendarza Google.');
+    }
+
+    function updateGcalStatusUI() {
+      const connected = Boolean(gcalAccessToken);
+      const topPill = document.getElementById('gcalTopPill');
+      const viewPill = document.getElementById('gcalViewStatusPill');
+      const btnConnect = document.getElementById('gcalConnectBtn');
+      const btnDisconnect = document.getElementById('gcalDisconnectBtn');
+
+      if (topPill) {
+        topPill.textContent = connected ? 'GCal: OK' : 'GCal: brak';
+        topPill.className = `pill ${connected ? 'ok' : 'warn'}`;
+      }
+      if (viewPill) {
+        viewPill.textContent = connected ? 'Połączono z Google Calendar API' : 'Niepołączono';
+        viewPill.className = `pill ${connected ? 'ok' : 'warn'}`;
+      }
+      if (btnConnect) btnConnect.style.display = connected ? 'none' : 'inline-flex';
+      if (btnDisconnect) btnDisconnect.style.display = connected ? 'inline-flex' : 'none';
+    }
+
+    function ensureGcalTokenClient() {
+      const cfg = getGcalConfig();
+      if (!cfg.clientId) throw new Error('Wpisz Google OAuth Client ID w zakładce Ustawienia.');
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        throw new Error('Biblioteka Google Identity Services nie załadowała się. Odśwież stronę (Ctrl+F5).');
+      }
+      if (!gcalTokenClient) {
+        gcalTokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: cfg.clientId,
+          scope: GCAL_SCOPE,
+          callback: (resp) => {
+            if (resp.error) { showToast(`Błąd autoryzacji Google: ${resp.error}`); return; }
+            gcalAccessToken = resp.access_token;
+            updateGcalStatusUI();
+            showToast('Połączono z Kalendarzem Google!');
+            loadGoogleCalendarEvents(false);
+          }
+        });
+      }
+      return gcalTokenClient;
+    }
+
+    function connectGoogleCalendar() {
+      try {
+        const tc = ensureGcalTokenClient();
+        tc.requestAccessToken({ prompt: 'consent' });
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function disconnectGoogleCalendar() {
+      if (gcalAccessToken && window.google?.accounts?.oauth2?.revoke) {
+        google.accounts.oauth2.revoke(gcalAccessToken, () => {});
+      }
+      gcalAccessToken = null;
+      gcalEventsCache = [];
+      updateGcalStatusUI();
+      renderCalendarView();
+      showToast('Rozłączono Kalendarz Google.');
+    }
+
+    function buildGcalEventBody(rec) {
+      const d = rec.visitDate || rec.intakeDate || new Date().toISOString().slice(0, 10);
+      const t = rec.visitTime || '09:00';
+      const dur = Number(rec.visitDuration || 60);
+      const start = new Date(`${d}T${t}:00`);
+      const end = new Date(start.getTime() + dur * 60000);
+      const vehicleStr = `${rec.vehicle.make || ''} ${rec.vehicle.model || ''} ${rec.vehicle.plate || ''}`.trim();
+      const summary = `[DSG] ${vehicleStr || rec.orderNumber} (${rec.status})`;
+      const description = [
+        `Zlecenie: ${rec.orderNumber}`,
+        rec.owner.name ? `Klient: ${rec.owner.name}` : '',
+        rec.owner.phone ? `Tel: ${rec.owner.phone}` : '',
+        rec.vehicle.gearboxModel ? `Skrzynia: ${rec.vehicle.gearboxModel}` : '',
+        rec.vehicle.vin ? `VIN: ${rec.vehicle.vin}` : '',
+        rec.visitNote ? `Notatka: ${rec.visitNote}` : '',
+        rec.workDescription ? `\nOpis:\n${rec.workDescription}` : ''
+      ].filter(Boolean).join('\n');
+
+      return {
+        summary,
+        description,
+        start: { dateTime: start.toISOString(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Warsaw' },
+        end: { dateTime: end.toISOString(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Warsaw' },
+        extendedProperties: { private: { dsgOrderId: rec.id, dsgOrderNumber: rec.orderNumber } }
+      };
+    }
+
+    async function pushCurrentToGoogleCalendar() {
+      const rec = collectFormRecord();
+      if (!rec.visitDate) {
+        showToast('Ustaw najpierw pole „Data wizyty / odbioru”.');
+        return;
+      }
+      if (!gcalAccessToken) {
+        showToast('Najpierw kliknij „Połącz z Google Calendar” w zakładce Kalendarz lub Ustawienia.');
+        connectGoogleCalendar();
+        return;
+      }
+      const cfg = getGcalConfig();
+      const body = buildGcalEventBody(rec);
+      const isUpdate = Boolean(rec.googleEventId);
+      const url = isUpdate
+        ? `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calendarId)}/events/${encodeURIComponent(rec.googleEventId)}`
+        : `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calendarId)}/events`;
+
+      try {
+        const res = await fetch(url, {
+          method: isUpdate ? 'PATCH' : 'POST',
+          headers: { 'Authorization': `Bearer ${gcalAccessToken}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (res.status === 401) {
+          gcalAccessToken = null; updateGcalStatusUI();
+          throw new Error('Sesja Google wygasła. Połącz się ponownie.');
+        }
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || 'Błąd zapisu w Kalendarzu Google.');
+        }
+        const saved = await res.json();
+        currentRecord.googleEventId = saved.id;
+        await saveCurrentTeczka();
+        updateCalEventStatusPill();
+        loadGoogleCalendarEvents(false);
+        showToast(isUpdate ? 'Zaktualizowano wydarzenie w Kalendarzu Google.' : 'Utworzono wydarzenie w Kalendarzu Google.');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function unlinkCurrentGcalEvent() {
+      currentRecord.googleEventId = '';
+      updateCalEventStatusPill();
+      showToast('Odłączono powiązanie z wydarzeniem Google (zapisz teczkę).');
+    }
+
+    function updateCalEventStatusPill() {
+      const pill = document.getElementById('calEventStatusPill');
+      const unlinkBtn = document.getElementById('unlinkGcalBtn');
+      const hasEv = Boolean(currentRecord?.googleEventId);
+      if (pill) {
+        pill.textContent = hasEv ? 'Połączono z wydarzeniem Google' : 'Brak powiązania z wydarzeniem';
+        pill.className = `pill ${hasEv ? 'ok' : ''}`;
+      }
+      if (unlinkBtn) unlinkBtn.style.display = hasEv ? 'inline-flex' : 'none';
+    }
+
+    async function loadGoogleCalendarEvents(showMsg = false) {
+      if (!gcalAccessToken) {
+        if (showMsg) connectGoogleCalendar();
+        renderCalendarView();
+        return;
+      }
+      const cfg = getGcalConfig();
+      const days = parseInt(document.getElementById('gcalRangeSelect')?.value || '30', 10);
+      const timeMin = new Date(Date.now() - 2 * 86400000).toISOString();
+      const timeMax = new Date(Date.now() + days * 86400000).toISOString();
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.calendarId)}/events?singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}&maxResults=100`;
+
+      try {
+        const res = await fetch(url, { headers: { 'Authorization': `Bearer ${gcalAccessToken}` } });
+        if (res.status === 401) {
+          gcalAccessToken = null; updateGcalStatusUI();
+          throw new Error('Sesja Google wygasła. Kliknij „Połącz z Google Calendar”.');
+        }
+        if (!res.ok) throw new Error('Błąd pobierania wydarzeń z Google Calendar.');
+        const data = await res.json();
+        gcalEventsCache = Array.isArray(data.items) ? data.items : [];
+        renderCalendarView();
+        if (showMsg) showToast(`Pobrano ${gcalEventsCache.length} wydarzeń z Kalendarza Google.`);
+      } catch (e) {
+        if (showMsg) showToast(e.message);
+      }
+    }
+
+    function createOrderFromGcalEvent(eventId) {
+      const ev = gcalEventsCache.find(x => x.id === eventId);
+      if (!ev) return;
+      const existing = records.find(r => r.googleEventId === eventId);
+      if (existing) { openRecord(existing.id); showToast('Otwarto powiązaną teczkę.'); return; }
+
+      const startIso = ev.start?.dateTime || ev.start?.date || '';
+      const dateStr = startIso ? startIso.slice(0, 10) : new Date().toISOString().slice(0, 10);
+      const timeStr = (ev.start?.dateTime && ev.start.dateTime.length >= 16) ? ev.start.dateTime.slice(11, 16) : '09:00';
+      let dur = 60;
+      if (ev.start?.dateTime && ev.end?.dateTime) {
+        const diff = Math.round((new Date(ev.end.dateTime) - new Date(ev.start.dateTime)) / 60000);
+        if (diff > 0) dur = diff;
+      }
+
+      const rec = createEmptyRecord(computeNextOrderNumber());
+      rec.googleEventId = ev.id;
+      rec.visitDate = dateStr;
+      rec.visitTime = timeStr;
+      rec.visitDuration = dur;
+      rec.visitNote = ev.summary || '';
+      rec.workDescription = ev.description || '';
+      currentRecord = rec;
+      populateForm(currentRecord);
+      goToStep(1);
+      switchMainView('form');
+      showToast('Utworzono nową teczkę na podstawie wydarzenia z Google Calendar.');
+    }
+
+    function renderCalendarView() {
+      const cfg = getGcalConfig();
+      const wrap = document.getElementById('gcalEmbedWrap');
+      if (wrap) {
+        if (cfg.embedUrl && cfg.embedUrl.startsWith('https://calendar.google.com/')) {
+          wrap.innerHTML = `<div class="section-label">Podgląd siatki Google Calendar (iframe)</div><iframe src="${esc(cfg.embedUrl)}" style="width:100%; height:480px; border:1px solid var(--border-strong); border-radius:10px; background:#fff;" frameborder="0" scrolling="no"></iframe>`;
+        } else {
+          wrap.innerHTML = '';
+        }
+      }
+
+      const countEl = document.getElementById('gcalEventsCount');
+      if (countEl) countEl.textContent = gcalEventsCache.length;
+
+      const listEl = document.getElementById('gcalEventsList');
+      if (listEl) {
+        if (!gcalAccessToken) {
+          listEl.innerHTML = `<div style="color:var(--text-muted); font-size:.87rem; padding:14px; border:1px dashed var(--border-strong); border-radius:var(--radius-sm);">Aby pobrać wydarzenia z Kalendarza Google i zamieniać je w teczki, wpisz <strong>Google OAuth Client ID</strong> w zakładce <strong>⚙️ Ustawienia</strong> i kliknij <strong>🔐 Połącz z Google Calendar</strong>.</div>`;
+        } else if (!gcalEventsCache.length) {
+          listEl.innerHTML = `<div style="color:var(--text-dim); font-size:.87rem;">Brak nadchodzących wydarzeń w wybranym okresie.</div>`;
+        } else {
+          listEl.innerHTML = gcalEventsCache.map(ev => {
+            const linked = records.find(r => r.googleEventId === ev.id);
+            const startRaw = ev.start?.dateTime ? ev.start.dateTime.replace('T', ' ').slice(0, 16) : (ev.start?.date || '-');
+            return `
+              <div class="cal-event-card ${linked ? 'linked' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <div style="font-size:.78rem; color:var(--accent-2); font-weight:700;">🕒 ${esc(startRaw)}</div>
+                    <div style="font-weight:800; font-size:.94rem;">${esc(ev.summary || '(Bez tytułu)')}</div>
+                  </div>
+                  ${linked ? `<span class="pill ok">Teczka ${esc(linked.orderNumber)}</span>` : `<span class="pill">Nowe</span>`}
+                </div>
+                ${ev.description ? `<div style="font-size:.8rem; color:var(--text-muted); white-space:pre-line; max-height:70px; overflow:hidden;">${esc(ev.description)}</div>` : ''}
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                  <button type="button" class="btn-sm ${linked ? '' : 'primary'}" onclick="createOrderFromGcalEvent('${esc(ev.id)}')">
+                    ${linked ? '📂 Otwórz teczkę' : '➕ Utwórz teczkę z wizyty'}
+                  </button>
+                  ${ev.htmlLink ? `<a href="${esc(ev.htmlLink)}" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="btn-sm">↗️ Google</button></a>` : ''}
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      const appList = document.getElementById('appCalendarList');
+      if (appList) {
+        const withVisits = records
+          .filter(r => r.visitDate || (r.status !== 'Wydane' && r.intakeDate))
+          .sort((a, b) => (a.visitDate || a.intakeDate || '').localeCompare(b.visitDate || b.intakeDate || ''));
+
+        appList.innerHTML = withVisits.length ? withVisits.map(r => `
+          <div class="teczka-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+              <strong>${esc(r.visitDate || r.intakeDate || '-')} ${r.visitDate ? esc(r.visitTime || '') : ''}</strong>
+              <span class="pill ${r.googleEventId ? 'ok' : ''}">${r.googleEventId ? 'W GCal' : esc(r.status)}</span>
+            </div>
+            <div style="font-size:.86rem; color:var(--text-muted); margin-bottom:8px;">
+              Zlecenie <strong>${esc(r.orderNumber)}</strong> • ${esc(r.vehicle.make || '')} ${esc(r.vehicle.model || '')}
+              ${r.vehicle.plate ? `<span class="pl-plate" style="margin-left:4px;"><span>${esc(r.vehicle.plate)}</span></span>` : ''}
+            </div>
+            <button type="button" class="btn-sm primary" onclick="openRecord('${r.id}')">📂 Otwórz</button>
+          </div>`).join('') : '<div style="color:var(--text-dim); font-size:.86rem;">Brak zaplanowanych wizyt w teczkach.</div>';
+      }
+    }
+
+    function openGoogleCalendarQuickLink() {
+      const d = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
+      const t = document.getElementById('visitTime').value || '09:00';
+      const dur = parseInt(document.getElementById('visitDuration').value, 10) || 60;
+      const start = new Date(`${d}T${t}:00`);
+      const end = new Date(start.getTime() + dur * 60000);
+      const fmt = x => x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      const title = encodeURIComponent(`DSG: ${document.getElementById('carMake').value} ${document.getElementById('carModel').value} ${document.getElementById('carPlate').value}`.trim());
+      const details = encodeURIComponent(document.getElementById('visitNote').value || `Zlecenie ${document.getElementById('orderNumber').value}`);
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}`, '_blank');
+    }
+
+    async function syncAll() {
+      if (isCloudConfigured() && cloudSession?.access_token) await syncWithCloud(true);
+      if (gcalAccessToken) await loadGoogleCalendarEvents(true);
+      if (!isCloudConfigured() && !gcalAccessToken) showToast('Skonfiguruj Supabase lub Google Calendar w Ustawieniach.');
+    }
+
+    /* ================= LOGOWANIE I NAWIGACJA ================= */
     function switchAuthTab(tab) {
       document.getElementById('authTabStaff').classList.toggle('active-tab', tab === 'staff');
       document.getElementById('authTabClient').classList.toggle('active-tab', tab === 'client');
@@ -772,14 +1319,23 @@
       if (sbUrlEl) sbUrlEl.value = c.url;
       if (sbKeyEl) sbKeyEl.value = c.anonKey;
 
+      const gc = getGcalConfig();
+      const gcId = document.getElementById('gcalClientIdInput');
+      const gcCal = document.getElementById('gcalCalendarIdInput');
+      const gcEmb = document.getElementById('gcalEmbedInput');
+      if (gcId) gcId.value = gc.clientId;
+      if (gcCal) gcCal.value = gc.calendarId;
+      if (gcEmb) gcEmb.value = gc.embedUrl;
+
       await ensureLocalAccounts();
       loadCompanyConfig();
       loadTheme();
       loadAccent();
+      updateGcalStatusUI();
 
       const info = document.getElementById('authModeInfo');
       if (isCloudConfigured()) {
-        if (info) info.innerHTML = '<strong>Chmura aktywna:</strong> zaloguj się kontem Supabase albo użyj <em>Wgląd dla klienta</em>.';
+        if (info) info.innerHTML = '<strong>Chmura Supabase aktywna:</strong> zaloguj się kontem Supabase albo użyj zakładki <em>Wgląd dla klienta</em>.';
         try { cloudSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD_SESSION) || 'null'); } catch (_) {}
         if (cloudSession?.access_token && await sbRefreshIfNeeded()) {
           const role = cloudSession.user?.user_metadata?.role === 'mechanic' ? 'mechanic' : 'owner';
@@ -861,6 +1417,7 @@
       document.getElementById('previewClientBtn').style.display = isOwner ? 'inline-flex' : 'none';
 
       updateCloudPill();
+      updateGcalStatusUI();
       applyCompanyBranding(userLabel);
       loadLocalRecordsForRole();
       if (isCloudConfigured() && cloudSession?.access_token) await syncWithCloud(false);
@@ -880,6 +1437,7 @@
       document.getElementById('staffStickyBar').style.display = 'none';
       document.getElementById('mainFormView').style.display = 'none';
       document.getElementById('mainArchiveView').style.display = 'none';
+      document.getElementById('mainCalendarView').style.display = 'none';
       document.getElementById('mainSettingsView').style.display = 'none';
       document.getElementById('rolePill').textContent = 'Wgląd klienta';
       const view = document.getElementById('clientPortalView');
@@ -916,6 +1474,7 @@
       document.getElementById('authScreen').style.display = 'flex';
     }
 
+    /* ================= REKORDY I FORMULARZ ================= */
     function loadLocalRecordsForRole() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || '[]');
@@ -957,25 +1516,13 @@
     }
 
     async function syncWithCloud(showMsg = true) {
-      if (!isCloudConfigured() || !cloudSession?.access_token) { if (showMsg) showToast('Brak połączenia z chmurą.'); return; }
+      if (!isCloudConfigured() || !cloudSession?.access_token) { if (showMsg) showToast('Brak połączenia z chmurą Supabase.'); return; }
       try {
         records = await sbFetchAllForRole(currentRole);
         document.getElementById('archiveCount').textContent = records.length;
         renderSmyczGrid(); renderArchiveList();
-        if (showMsg) showToast('Zsynchronizowano z chmurą.');
+        if (showMsg) showToast('Zsynchronizowano dane z Supabase.');
       } catch (e) { if (showMsg) showToast(e.message || 'Błąd synchronizacji.'); }
-    }
-
-    function openGoogleCalendarQuickLink() {
-      const d = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
-      const t = document.getElementById('visitTime').value || '09:00';
-      const dur = parseInt(document.getElementById('visitDuration').value, 10) || 60;
-      const start = new Date(`${d}T${t}:00`);
-      const end = new Date(start.getTime() + dur * 60000);
-      const fmt = x => x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-      const title = encodeURIComponent(`DSG: ${document.getElementById('carMake').value} ${document.getElementById('carModel').value} ${document.getElementById('carPlate').value}`.trim());
-      const details = encodeURIComponent(document.getElementById('visitNote').value || `Zlecenie ${document.getElementById('orderNumber').value}`);
-      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}`, '_blank');
     }
 
     function addLineItem(type = 'Część') {
@@ -1043,6 +1590,11 @@
         orderNumber: document.getElementById('orderNumber').value.trim() || computeNextOrderNumber(),
         keyTag: (!isNaN(kVal) && kVal >= 1 && kVal <= 10) ? kVal : null,
         intakeDate: document.getElementById('intakeDate').value,
+        visitDate: document.getElementById('visitDate').value,
+        visitTime: document.getElementById('visitTime').value || '09:00',
+        visitDuration: parseInt(document.getElementById('visitDuration').value, 10) || 60,
+        visitNote: document.getElementById('visitNote').value.trim(),
+        googleEventId: currentRecord.googleEventId || '',
         status: document.getElementById('orderStatus').value,
         owner: { name: document.getElementById('ownerName').value.trim(), address: document.getElementById('ownerAddress').value.trim(), phone: document.getElementById('ownerPhone').value.trim() },
         vehicle: { make: document.getElementById('carMake').value.trim(), model: document.getElementById('carModel').value.trim(), plate: document.getElementById('carPlate').value.trim().toUpperCase(), mileage: document.getElementById('carMileage').value.trim(), engineDisplacement: document.getElementById('engineDisplacement').value.trim(), enginePower: document.getElementById('enginePower').value.trim(), gearboxModel: document.getElementById('gearboxModel').value.trim(), vin: document.getElementById('carVin').value.trim().toUpperCase() },
@@ -1055,6 +1607,10 @@
       document.getElementById('orderNumber').value = r.orderNumber || '';
       document.getElementById('keyTagInput').value = r.keyTag ?? '';
       document.getElementById('intakeDate').value = r.intakeDate || '';
+      document.getElementById('visitDate').value = r.visitDate || '';
+      document.getElementById('visitTime').value = r.visitTime || '09:00';
+      document.getElementById('visitDuration').value = r.visitDuration || 60;
+      document.getElementById('visitNote').value = r.visitNote || '';
       document.getElementById('orderStatus').value = r.status || 'Przyjęte';
       document.getElementById('ownerName').value = r.owner.name || '';
       document.getElementById('ownerAddress').value = r.owner.address || '';
@@ -1069,10 +1625,11 @@
       document.getElementById('carVin').value = r.vehicle.vin || '';
       document.getElementById('workDescription').value = r.workDescription || '';
       document.getElementById('clientTokenDisplay').textContent = r.clientToken || '-';
+      updateCalEventStatusPill();
       renderSmyczGrid(); renderYesNoButtons(); renderDamagesAndPhotos(); renderLineItemsTable(); checkVehicleHistory(); updateStickyBar();
     }
 
-    function regenerateClientToken() { currentRecord.clientToken = generateToken(14); document.getElementById('clientTokenDisplay').textContent = currentRecord.clientToken; showToast('Nowy kod wygenerowany.'); }
+    function regenerateClientToken() { currentRecord.clientToken = generateToken(14); document.getElementById('clientTokenDisplay').textContent = currentRecord.clientToken; showToast('Wygenerowano nowy kod.'); }
     function computeNextOrderNumber() { return `${String(records.length + 1).padStart(3, '0')}/${new Date().getFullYear()}`; }
     function startNewOrder(notify = false) { currentRecord = createEmptyRecord(computeNextOrderNumber()); populateForm(currentRecord); goToStep(1); switchMainView('form'); if (notify) showToast('Nowa karta przyjęcia.'); }
 
@@ -1204,10 +1761,13 @@
     function switchMainView(view) {
       document.getElementById('mainFormView').style.display = view === 'form' ? 'block' : 'none';
       document.getElementById('mainArchiveView').style.display = view === 'archive' ? 'block' : 'none';
+      document.getElementById('mainCalendarView').style.display = view === 'calendar' ? 'block' : 'none';
       document.getElementById('mainSettingsView').style.display = view === 'settings' ? 'block' : 'none';
       document.getElementById('navFormBtn').classList.toggle('active-tab', view === 'form');
       document.getElementById('navArchiveBtn').classList.toggle('active-tab', view === 'archive');
+      document.getElementById('navCalendarBtn').classList.toggle('active-tab', view === 'calendar');
       document.getElementById('navSettingsBtn').classList.toggle('active-tab', view === 'settings');
+      if (view === 'calendar') renderCalendarView();
     }
 
     function updateStickyBar() {
@@ -1224,10 +1784,19 @@
       document.getElementById('archiveList').innerHTML = filtered.length ? filtered.map(r => `
         <div class="teczka-item">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-            <div><strong>Zlecenie ${esc(r.orderNumber)}</strong> • ${esc(r.intakeDate || '-')} <span class="pill">${esc(r.status)}</span> ${r.keyTag ? `<span class="pill">Kluczyk #${r.keyTag}</span>` : ''}</div>
+            <div>
+              <strong>Zlecenie ${esc(r.orderNumber)}</strong> • ${esc(r.intakeDate || '-')}
+              <span class="pill">${esc(r.status)}</span>
+              ${r.keyTag ? `<span class="pill">Kluczyk #${r.keyTag}</span>` : ''}
+              ${r.googleEventId ? `<span class="pill ok">📅 GCal</span>` : ''}
+            </div>
             ${currentRole === 'owner' ? `<span class="pill">Kod klienta: <code>${esc(r.clientToken || '-')}</code></span>` : ''}
           </div>
-          <div style="font-size:.88rem;margin-bottom:6px;"><strong>${esc(r.vehicle.make || '')} ${esc(r.vehicle.model || '')}</strong> ${r.vehicle.plate ? `• <strong>${esc(r.vehicle.plate)}</strong>` : ''} ${r.vehicle.gearboxModel ? `• <code>${esc(r.vehicle.gearboxModel)}</code>` : ''}</div>
+          <div style="font-size:.88rem;margin-bottom:8px;">
+            <strong>${esc(r.vehicle.make || '')} ${esc(r.vehicle.model || '')}</strong>
+            ${r.vehicle.plate ? `<span class="pl-plate" style="margin-left:6px;"><span>${esc(r.vehicle.plate)}</span></span>` : ''}
+            ${r.vehicle.gearboxModel ? ` • <code>${esc(r.vehicle.gearboxModel)}</code>` : ''}
+          </div>
           <button type="button" class="btn-sm primary" onclick="openRecord('${r.id}')">📂 Otwórz teczkę</button>
         </div>`).join('') : '<div style="color:var(--text-dim);">Brak teczek.</div>';
     }
@@ -1311,7 +1880,8 @@
       const r = new FileReader();
       r.onload = async () => {
         try {
-          const list = Array.isArray(JSON.parse(String(r.result || '{}')).records) ? JSON.parse(String(r.result)).records.map(migrateRecord) : [];
+          const parsed = JSON.parse(String(r.result || '{}'));
+          const list = Array.isArray(parsed.records) ? parsed.records.map(migrateRecord) : [];
           for (const item of list) { persistLocalRecords(item); if (isCloudConfigured() && cloudSession?.access_token) await sbUpsertWithRole(item, 'owner'); }
           loadLocalRecordsForRole(); renderArchiveList(); showToast(`Zaimportowano ${list.length} teczek.`);
         } catch (_) { showToast('Błąd pliku JSON.'); }
@@ -1321,7 +1891,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 2600);
+      clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 3200);
     }
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 
