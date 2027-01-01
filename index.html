@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSG SERWIS — Karta Przyjęcia i Teczki Pojazdów</title>
+  <style>
+    :root {
+      /* Domyślny motyw: Ciemny Kokpit */
+      --bg-main: #0b111c;
+      --bg-surface: #121b2a;
+      --bg-surface-2: #182336;
+      --bg-input: #0e1624;
+      --border: #25334a;
+      --border-strong: #394f70;
+      --text-main: #eef3fb;
+      --text-muted: #9eb0cc;
+      --text-dim: #6f819e;
+
+      /* Akcent (zmienny przez wybór koloru interfejsu) */
+      --accent: #2575fc;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(37, 117, 252, 0.24);
+      --logo-grad: linear-gradient(135deg, #4da3ff 0%, #1d63dc 60%, #0e3a8a 100%);
+
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body.theme-light {
+      --bg-main: #eef2f6;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f5f8fc;
+      --bg-input: #ffffff;
+      --border: #d5dde8;
+      --border-strong: #9fb0c6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.11);
+      --warning: #b45309;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.11);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Palety kolorów interfejsu */
+    body[data-accent="blue"] {
+      --accent: #2575fc;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(37, 117, 252, 0.24);
+      --logo-grad: linear-gradient(135deg, #4da3ff 0%, #1d63dc 60%, #0e3a8a 100%);
+    }
+    body[data-accent="amber"] {
+      --accent: #f59e0b;
+      --accent-2: #fbbf24;
+      --accent-glow: rgba(245, 158, 11, 0.24);
+      --logo-grad: linear-gradient(135deg, #fbbf24 0%, #d97706 65%, #92400e 100%);
+    }
+    body[data-accent="emerald"] {
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.24);
+      --logo-grad: linear-gradient(135deg, #34d399 0%, #059669 65%, #065f46 100%);
+    }
+    body[data-accent="red"] {
+      --accent: #ef4444;
+      --accent-2: #f87171;
+      --accent-glow: rgba(239, 68, 68, 0.24);
+      --logo-grad: linear-gradient(135deg, #f87171 0%, #dc2626 65%, #7f1d1d 100%);
+    }
+    body[data-accent="violet"] {
+      --accent: #8b5cf6;
+      --accent-2: #a78bfa;
+      --accent-glow: rgba(139, 92, 246, 0.24);
+      --logo-grad: linear-gradient(135deg, #a78bfa 0%, #7c3aed 65%, #4c1d95 100%);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-bottom: 92px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+
+    .auth-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .app-shell[hidden] { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-box {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--logo-grad); color: #fff; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; border: 1px solid var(--border);
+      font-size: 0.95rem; letter-spacing: 0.5px;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 3px; }
+    .brand-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .pill {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--bg-surface-2);
+      color: var(--text-muted); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill.ok { background: var(--success-bg); color: var(--success); border-color: rgba(34, 197, 94, 0.35); }
+    .pill.warn { background: var(--warning-bg); color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
+    .pill.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+    .pill.role { background: var(--accent-glow); color: var(--accent-2); border-color: var(--accent); }
+
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    button {
+      font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-surface-2);
+      color: var(--text-main); padding: 8px 13px; border-radius: var(--radius-sm);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; min-height: 40px; transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); background: var(--accent-glow); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { filter: brightness(1.08); }
+    button.success { background: var(--success); border-color: var(--success); color: #fff; }
+    button.danger-soft { background: var(--danger-bg); border-color: rgba(248, 113, 113, 0.35); color: var(--danger); }
+    button.active-tab { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.79rem; }
+
+    .container { max-width: 1260px; margin: 16px auto 0; padding: 0 16px; }
+
+    .step-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .step-nav button { white-space: nowrap; flex: 1 0 auto; font-size: 0.84rem; }
+
+    .sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sheet-title-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .sheet-title-bar h1, .sheet-title-bar h2 {
+      margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: 0.3px;
+    }
+
+    .section-label {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--accent-2);
+      border-bottom: 1px solid var(--border); padding-bottom: 5px; margin: 18px 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+      width: 100%; font-family: inherit; font-size: 0.93rem; color: var(--text-main);
+      background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 9px 11px; min-height: 42px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea { min-height: 98px; resize: vertical; padding-right: 44px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .mic-btn { position: absolute; right: 6px; top: 6px; min-height: 30px; width: 30px; padding: 0; border-radius: 6px; font-size: 0.88rem; }
+    .mic-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Siatka kluczyków (smycz 1-10) */
+    .smycz-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    @media (max-width: 840px) { .smycz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .smycz-btn {
+      flex-direction: column; gap: 2px; padding: 8px 4px; min-height: 58px;
+      font-size: 0.78rem; border-radius: 10px; position: relative;
+    }
+    .smycz-btn .num { font-weight: 900; font-size: 1rem; }
+    .smycz-btn .st { font-size: 0.66rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .smycz-btn.free { background: var(--success-bg); border-color: rgba(34, 197, 94, 0.45); color: var(--success); }
+    .smycz-btn.busy { background: var(--danger-bg); border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
+    .smycz-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    /* Polska tablica rejestracyjna */
+    .pl-plate {
+      display: inline-flex; align-items: stretch; border-radius: 5px; overflow: hidden;
+      border: 1.5px solid #111; background: #fff; color: #111; font-weight: 900;
+      font-family: "Consolas", "Segoe UI", monospace; letter-spacing: 0.8px; font-size: 0.88rem;
+      line-height: 1;
+    }
+    .pl-plate::before {
+      content: "PL"; display: flex; align-items: flex-end; justify-content: center;
+      background: #003399; color: #fff; font-size: 0.56rem; font-weight: 800;
+      padding: 3px 4px; letter-spacing: 0;
+    }
+    .pl-plate span { padding: 4px 8px; }
+
+    .yn-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; background: var(--bg-surface-2); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .yn-title { font-size: 0.84rem; font-weight: 700; }
+    .yn-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .yn-btn.active-yes { background: var(--success); border-color: var(--success); color: #fff; }
+    .yn-btn.active-no { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .damage-grid { display: grid; grid-template-columns: minmax(280px, 1.3fr) minmax(240px, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 820px) { .damage-grid { grid-template-columns: 1fr; } }
+    .diagram-box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-surface-2); padding: 12px; user-select: none; }
+    .car-svg { width: 100%; height: auto; display: block; cursor: crosshair; }
+    .dmg-point-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; background: var(--bg-surface-2); margin-bottom: 8px; }
+    .photo-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .photo-thumb { position: relative; width: 74px; height: 74px; border-radius: 7px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-thumb button { position: absolute; top: 2px; right: 2px; min-height: 20px; width: 20px; padding: 0; font-size: 0.7rem; background: rgba(0, 0, 0, 0.75); color: #fff; border: none; }
+
+    .vcds-drop { border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .vcds-drop.dragover { border-color: var(--accent); background: var(--accent-glow); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.73rem; text-transform: uppercase; color: var(--text-muted); }
+
+    .finance-summary {
+      margin-top: 14px; padding: 14px; border-radius: var(--radius-sm);
+      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 780px) { .finance-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .client-share-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--accent-glow); border: 1px solid var(--accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .cal-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--bg-surface-2); border: 1px solid var(--border-strong);
+    }
+
+    .step-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-surface); border-top: 1px solid var(--border-strong); box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.25); }
+    .sticky-inner { max-width: 1260px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .teczka-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--bg-surface-2); margin-bottom: 10px; transition: border-color 0.15s ease; }
+    .teczka-item:hover { border-color: var(--accent); }
+
+    /* Wybór koloru interfejsu */
+    .accent-picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .accent-swatch {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border-radius: 999px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface-2); color: var(--text-main); cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; min-height: 38px;
+    }
+    .accent-swatch .dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+    .accent-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    .toast {
+      position: fixed; top: 76px; right: 16px; z-index: 60;
+      background: var(--bg-surface); border: 1.5px solid var(--accent); color: var(--text-main);
+      padding: 11px 15px; border-radius: var(--radius-sm); box-shadow: var(--shadow);
+      font-size: 0.86rem; font-weight: 700; opacity: 0; transform: translateY(-6px);
+      pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      .topbar, .step-nav, .step-footer, .sticky-bar, .no-print, .auth-screen, .toast, .mic-btn { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding-bottom: 0; }
+      .sheet { box-shadow: none; border: 1px solid #000; margin-bottom: 12px; break-inside: avoid; background: #fff !important; }
+      input, select, textarea { border: 1px dashed #666 !important; color: #000 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body data-accent="blue">
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo-box" id="authLogoBox">DSG</div>
+        <div>
+          <div class="brand-title" id="authBrandTitle">DSG SERWIS</div>
+          <div class="brand-sub" id="authBrandSub">System warsztatowy i podgląd zlecenia dla klienta</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="authTabStaff" class="active-tab" onclick="switchAuthTab('staff')">🔐 Warsztat</button>
+        <button type="button" id="authTabClient" onclick="switchAuthTab('client')">🚗 Wgląd dla klienta</button>
+      </div>
+
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field">
+          <label for="loginUser">E-mail (Supabase) lub login lokalny</label>
+          <input type="text" id="loginUser" autocomplete="username" required placeholder="np. wlasciciel lub mechanik" />
+        </div>
+        <div class="field">
+          <label for="loginPass">Hasło</label>
+          <input type="password" id="loginPass" autocomplete="current-password" required placeholder="Wpisz hasło" />
+        </div>
+        <button type="submit" class="primary" style="width:100%;">Zaloguj do warsztatu</button>
+      </form>
+
+      <form id="clientLookupForm" style="display:none; flex-direction:column; gap:10px;">
+        <div class="field">
+          <label for="clientOrderNumInput">Numer zlecenia</label>
+          <input type="text" id="clientOrderNumInput" required placeholder="np. 001/2027" />
+        </div>
+        <div class="field">
+          <label for="clientTokenInput">Kod dostępu z karty / SMS od serwisu</label>
+          <input type="text" id="clientTokenInput" required placeholder="Wpisz kod podglądu" />
+        </div>
+        <button type="submit" class="primary" style="width:100%;">Otwórz podgląd naprawy</button>
+      </form>
+
+      <div id="loginError" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:10px; display:none;"></div>
+      <div class="auth-note" id="authModeInfo">Sprawdzanie konfiguracji...</div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo-box" id="headerLogoBox">DSG</div>
+          <div>
+            <div class="brand-title">
+              <span id="headerBrandName">DSG SERWIS</span>
+              <span class="pill role" id="rolePill">Właściciel</span>
+              <span class="pill warn" id="cloudPill">Tryb lokalny</span>
+            </div>
+            <div class="brand-sub" id="headerBrandSub">Serwis skrzyń biegów grupy VAG</div>
+          </div>
+        </div>
+
+        <div class="top-actions no-print" id="staffTopActions">
+          <button id="navFormBtn" class="active-tab" onclick="switchMainView('form')">📄 Karta</button>
+          <button id="navArchiveBtn" onclick="switchMainView('archive')">🗂️ Teczki (<span id="archiveCount">0</span>)</button>
+          <button id="navSyncBtn" onclick="syncAll()" title="Synchronizuj chmurę i Kalendarz Google">🔄 Sync</button>
+          <button id="navSettingsBtn" onclick="switchMainView('settings')">⚙️ Ustawienia</button>
+          <button onclick="toggleTheme()" id="themeBtn">☀️ Dzień</button>
+          <button class="danger-soft" onclick="logoutUser()">🔒 Wyloguj</button>
+        </div>
+
+        <div class="top-actions no-print" id="clientTopActions" style="display:none;">
+          <button onclick="window.print()">🖨️ Drukuj</button>
+          <button onclick="toggleTheme()" id="themeBtnClient">☀️ Dzień</button>
+          <button class="danger-soft" onclick="logoutUser()">Zamknij</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="toast" class="toast"></div>
+
+    <main id="clientPortalView" class="container" style="display:none;"></main>
+
+    <main id="mainFormView" class="container">
+      <div class="step-nav no-print">
+        <button type="button" class="active-tab" data-step="1" onclick="goToStep(1)">1. Zlecenie, Klient, Pojazd</button>
+        <button type="button" data-step="2" onclick="goToStep(2)">2. Uszkodzenia i zdjęcia</button>
+        <button type="button" data-step="3" onclick="goToStep(3)">3. VCDS, prace i rozliczenie</button>
+        <button type="button" data-step="all" onclick="goToStep('all')">🖨️ Cały arkusz</button>
+      </div>
+
+      <section id="stepPanel1" class="sheet">
+        <div class="sheet-title-bar">
+          <h1>Karta przyjęcia samochodu</h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+            <button type="button" class="btn-sm" onclick="startNewOrder(true)">➕ Nowe zlecenie</button>
+            <button type="button" class="btn-sm" id="previewClientBtn" onclick="openClientPreviewModal()">👁️ Podgląd klienta</button>
+            <button type="button" class="btn-sm" onclick="window.print()">🖨️ Drukuj</button>
+          </div>
+        </div>
+
+        <div class="section-label">Zlecenie, numer kluczyka, data i status</div>
+        <div class="grid-4">
+          <div class="field">
+            <label for="orderNumber">Nr zlecenia</label>
+            <input type="text" id="orderNumber" placeholder="np. 001/2027" oninput="updateStickyBar()" />
+          </div>
+          <div class="field">
+            <label for="keyTagInput">Numer kluczyka (smycz 1–10)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="keyTagInput" min="1" max="10" placeholder="1–10" oninput="syncKeyFromInput()" />
+              <button type="button" class="btn-sm" onclick="clearKeyTag()">Zwolnij</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="intakeDate">Data przyjęcia</label>
+            <input type="date" id="intakeDate" />
+          </div>
+          <div class="field">
+            <label for="orderStatus">Status</label>
+            <select id="orderStatus" onchange="updateStickyBar()">
+              <option value="Przyjęte">Przyjęte</option>
+              <option value="Diagnostyka">Diagnostyka</option>
+              <option value="Czeka na części">Czeka na części</option>
+              <option value="W trakcie naprawy">W trakcie naprawy</option>
+              <option value="Gotowe do odbioru">Gotowe do odbioru</option>
+              <option value="Wydane">Wydane</option>
+            </select>
+          </div>
+        </div>
+        <div id="smyczGrid" class="smycz-grid no-print"></div>
+
+        <div class="cal-box no-print">
+          <div class="section-label" style="margin-top:0;">
+            <span>📅 Termin wizyty i Kalendarz Google</span>
+            <span class="pill" id="calEventStatusPill">Niepołączono z wydarzeniem</span>
+          </div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="visitDate">Data wizyty / odbioru</label>
+              <input type="date" id="visitDate" />
+            </div>
+            <div class="field">
+              <label for="visitTime">Godzina</label>
+              <input type="time" id="visitTime" value="09:00" />
+            </div>
+            <div class="field">
+              <label for="visitDuration">Czas trwania (min)</label>
+              <input type="number" id="visitDuration" min="15" step="15" value="60" />
+            </div>
+            <div class="field">
+              <label for="visitNote">Notatka do kalendarza (cel wizyty)</label>
+              <input type="text" id="visitNote" placeholder="np. Wizyta w celu diagnostyki" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-sm primary" onclick="openGoogleCalendarQuickLink()">📅 Dodaj / otwórz w Kalendarzu Google</button>
+            <button type="button" class="btn-sm" onclick="pushCurrentToGoogleCalendar()">⬆️ Wyślij / aktualizuj przez API</button>
+          </div>
+        </div>
+
+        <div class="section-label">Dane klienta</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="ownerName">Imię i nazwisko / Firma</label>
+            <div class="input-wrap">
+              <input type="text" id="ownerName" placeholder="Imię i nazwisko lub nazwa firmy" />
+              <button type="button" class="mic-btn" onclick="startDictation('ownerName', this)">🎤</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ownerAddress">Adres</label>
+            <div class="input-wrap">
+              <input type="text" id="ownerAddress" placeholder="Adres zamieszkania / siedziba" />
+              <button type="button" class="mic-btn" onclick="startDictation('ownerAddress', this)">🎤</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ownerPhone">Numer telefonu</label>
+            <div class="input-wrap">
+              <input type="tel" id="ownerPhone" placeholder="np. +48 600 000 000" />
+              <button type="button" class="mic-btn" onclick="startDictation('ownerPhone', this)">🎤</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Dane pojazdu</div>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div class="field"><label for="carMake">Marka pojazdu</label><input type="text" id="carMake" placeholder="VW / Audi / Skoda / Seat" /></div>
+          <div class="field"><label for="carModel">Model</label><input type="text" id="carModel" placeholder="np. Passat B8 / A4" /></div>
+          <div class="field"><label for="carPlate">Nr rejestracyjny</label><input type="text" id="carPlate" placeholder="np. SPS 12345" oninput="this.value=this.value.toUpperCase(); checkVehicleHistory()" /></div>
+          <div class="field"><label for="carMileage">Przebieg (km)</label><input type="number" id="carMileage" placeholder="np. 182500" /></div>
+        </div>
+        <div class="grid-4">
+          <div class="field"><label for="engineDisplacement">Pojemność silnika</label><input type="text" id="engineDisplacement" placeholder="np. 2.0 TDI" /></div>
+          <div class="field"><label for="enginePower">Moc</label><input type="text" id="enginePower" placeholder="np. 150 KM / 110 kW" /></div>
+          <div class="field"><label for="gearboxModel">Model skrzyni</label><input type="text" id="gearboxModel
